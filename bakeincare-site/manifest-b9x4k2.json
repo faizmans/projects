@@ -1,0 +1,18 @@
+{
+  "name": "Bake Incare Studio",
+  "short_name": "Incare Studio",
+  "description": "Private live menu manager for Bake Incare.",
+  "start_url": "./studio-b9x4k2.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f0e8",
+  "theme_color": "#1a120e",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

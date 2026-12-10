@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data: blob: https://*.supabase.co;media-src 'self' blob: https://*.supabase.co;connect-src 'self' https://*.supabase.co;manifest-src 'self';base-uri 'self';form-action 'none';object-src 'none'">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#171312"><title>Studio55 Studio</title>
+<link rel="icon" href="favicon.svg"><link rel="manifest" href="manifest-s55x9k.json">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css"></head><body data-view="list">
+<section id="gate" class="gate"><form id="login" class="gcard" autocomplete="on"><p class="eyebrow">Private Studio</p><h1>Studio<i>55</i></h1>
+<label>Email<input id="em" type="email" autocomplete="username" required></label>
+<label>Password<span class="pwrap"><input id="pw" type="password" autocomplete="current-password" required><button id="eye" type="button">Show</button></span></label>
+<p id="lerr" class="err" role="alert"></p><button id="lgo" class="pill ink wide">Enter Studio</button></form></section>
+<div id="app" hidden>
+<header class="top"><span class="logo">Studio<i>55</i> <small>Studio</small></span><button id="out" class="ghost">Sign out</button></header>
+<div class="kpi"><div><b id="k1">0</b><span>Total Dresses</span></div><div><b id="k2">0</b><span>In Stock</span></div><div><b id="k3">0</b><span>Sold Out</span></div></div>
+<div class="tabs2"><button id="t1" class="on">Live Collection</button><button id="t2">+ Add Dress</button></div>
+<div class="cols">
+<section id="pl" class="panel"><div class="tools"><input id="sq" type="search" placeholder="Search dresses" aria-label="Search"><div class="pills" id="pills"><button data-f="all" class="on">All</button><button data-f="in">In Stock</button><button data-f="out">Sold Out</button></div></div><div id="list" class="list"></div></section>
+<section id="pe" class="panel"><h2 id="et">Add Dress</h2>
+<label>Product name<input id="nm" maxlength="80"></label>
+<label>Category<input id="cat" maxlength="40" placeholder="Choose or type"></label><div id="chips" class="chips"></div>
+<div class="two"><label>Price (₹)<input id="pr" type="number" inputmode="numeric" min="0"></label><label>Available sizes<input id="sz" maxlength="60" placeholder="S, M, L, XL or Free Size"></label></div>
+<label>Short description<textarea id="ds" rows="3" maxlength="240" placeholder="Fabric, work, fall and finish"></textarea><small id="cc" class="cc">0 / 240</small></label>
+<label class="sw"><input type="checkbox" id="ok" checked><i></i><span>Available to Order</span></label>
+<div id="dz" class="dz" tabindex="0" role="button">Drop or tap to add photos and short videos<small id="qn">0 / 6</small></div><input id="fi" type="file" accept="image/*,video/mp4,video/webm" multiple hidden>
+<div id="queue" class="queue"></div><small class="hint">Tap a thumbnail to make it the cover.</small>
+<small class="hint up">Live preview</small><div id="pv" class="pv"></div>
+<div class="two"><button id="cn" class="pill">Clear</button><button id="sv" class="pill ink">Save Dress</button></div></section>
+</div>
+<button id="fab" class="fab" aria-label="Add dress">+</button></div>
+<div id="dlg" class="dlg" hidden><div class="dbox"><small>Delete dress</small><h3>Remove <span id="dn"></span>?</h3><p>This permanently deletes the listing and all of its photos and videos.</p><div class="two"><button id="dno" class="pill">Keep it</button><button id="dyes" class="pill rose">Delete</button></div></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="config.js"></script><script src="admin.js"></script></body></html>
