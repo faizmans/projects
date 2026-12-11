@@ -1,0 +1,41 @@
+{% extends "desk/base.html" %}{% load dp %}
+{% block title %}Reminders{% endblock %}
+{% block heading %}Reminders <small>{{ total }}</small>{% endblock %}
+{% block actions %}<a class="btn" href="{% url 'desk:reminder_settings' %}">Rules and wording</a>{% endblock %}
+{% block content %}
+<div class="page">
+  {% if quiet %}<div class="alert">It is outside 9 am to 9 pm. Messages sent now may annoy people. Mornings work better.</div>{% endif %}
+  <div class="card tools">
+    <div class="seg" role="tablist" aria-label="Stage">{% for t in tabs %}<a role="tab" class="{% if t.key == stage %}on{% endif %}" href="?stage={{ t.key }}&aud={{ aud }}&interest={{ interest }}">{{ t.label }}{% if t.n %} <b class="cnt2">{{ t.n }}</b>{% endif %}</a>{% endfor %}</div>
+    <div class="seg" role="group" aria-label="Audience"><a class="{% if not aud %}on{% endif %}" href="?stage={{ stage }}&interest={{ interest }}">Everyone</a><a class="{% if aud == 'buyer' %}on{% endif %}" href="?stage={{ stage }}&aud=buyer&interest={{ interest }}">Buyers</a><a class="{% if aud == 'seller' %}on{% endif %}" href="?stage={{ stage }}&aud=seller&interest={{ interest }}">Sellers</a></div>
+    <form method="get" class="tools"><input type="hidden" name="stage" value="{{ stage }}"><input type="hidden" name="aud" value="{{ aud }}">
+      <select name="interest" data-autosubmit aria-label="Interest"><option value="">Any interest</option>{% for k, l in interests %}<option value="{{ k }}" {% if interest == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></form>
+  </div>
+  <p class="note">{{ rule_text }}</p>
+  {% if rows %}
+  <div class="tools">
+    <button class="btn wa" id="next-wa" type="button">Send next on WhatsApp (<span id="left">{{ rows|length }}</span> left)</button>
+    {% if email_any %}<button class="btn" id="email-all" type="button" data-confirm-text="Send an email to every lead below that has an email address?">Email all with an address</button>{% endif %}
+    {% if not email_live %}<small class="note">Email is in test mode: it prints to the server console until email is set up.</small>{% endif %}
+  </div>
+  <div class="rlist">{% for l in rows %}
+    <article class="card rem" data-lead>
+      <div class="rem-top">
+        <a class="lc-top" href="{% url 'desk:lead' l.pk %}"><span class="av">{{ l.name|initials }}</span><div><b>{{ l.name }}</b><small>{{ l.phone }}</small></div></a>
+        <div class="rem-meta"><span class="chip">{{ l.interest }}</span><span class="badge {% if l.audience == 'seller' %}st-visit{% else %}st-new{% endif %}">{{ l.audience|title }}</span><span class="state"></span></div>
+      </div>
+      <p class="note">{{ l.reason }} · {{ l.nudge_label }}{% if l.property %} · {{ l.property.title }}{% endif %}</p>
+      <textarea class="inp" rows="3" aria-label="Message to {{ l.name }}">{{ l.msg }}</textarea>
+      <div class="tools" style="margin-top:10px">
+        <button class="btn wa sm" type="button" data-wa data-phone="{{ l.phone }}" data-log="{% url 'desk:reminder_sent' l.pk %}">WhatsApp</button>
+        {% if l.email %}<button class="btn sm" type="button" data-email data-log="{% url 'desk:reminder_email' l.pk %}">Email</button>{% endif %}
+        <span class="note">Snooze</span>
+        <button class="btn sm" type="button" data-snooze="1" data-url="{% url 'desk:reminder_snooze' l.pk %}">1 day</button>
+        <button class="btn sm" type="button" data-snooze="3" data-url="{% url 'desk:reminder_snooze' l.pk %}">3 days</button>
+        <button class="btn sm" type="button" data-snooze="7" data-url="{% url 'desk:reminder_snooze' l.pk %}">1 week</button>
+      </div>
+    </article>{% endfor %}
+  </div>
+  {% else %}<div class="card"><p class="empty">All caught up in {{ stage_label }}. Nobody here is due a message right now.</p></div>{% endif %}
+</div>
+{% endblock %}

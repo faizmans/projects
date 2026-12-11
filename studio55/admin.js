@@ -2,14 +2,20 @@
 const el=(t,c,x)=>{const e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const safe=u=>{try{const l=new URL(u);return l.protocol==='https:'||l.protocol==='blob:'?l.href:''}catch{return''}};
 const money=n=>C.currency+Number(n).toLocaleString('en-IN');
-const B=C.supabaseUrl,K=C.supabaseKey,PUB=B+'/storage/v1/object/public/product-images/',MAX=6,CATS=['Festive','Suits','Co-ords','Kurtis','Gowns','Unstitched'];
+const B=C.supabaseUrl,K=C.supabaseKey,PUB=B+'/storage/v1/object/public/product-images/',MAX=6,CATS=['Pakistani Premium','Festive','Suits','Co-ords','Kurtis','Gowns','Unstitched'];
 let S=null,items=[],filter='all',q='',edit=null,queue=[],removed=[],busy=false,tt;
 try{S=JSON.parse(localStorage.getItem('s55sess')||'null')}catch{}
 const store=s=>{S=s;try{s?localStorage.setItem('s55sess',JSON.stringify(s)):localStorage.removeItem('s55sess')}catch{}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
 const sess=j=>({access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in-30)*1000});
-async function auth(grant,body){const r=await fetch(B+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(body)});
- const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||'Sign-in failed');return sess(j)}
+const placeholder=()=>/your-project|YOUR-ANON/i.test(B+K)||!B||!K;
+async function auth(grant,body){if(placeholder())throw new Error('Setup needed: add your Supabase URL and key to config.js.');
+ let r;try{r=await fetch(B+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(body)})}
+ catch{throw new Error('Cannot reach Supabase. Check supabaseUrl in config.js and your internet connection.')}
+ const j=await r.json().catch(()=>({})),m=j.error_description||j.msg||j.message||'Sign-in failed';
+ if(!r.ok){if(r.status===401||/api key|apikey/i.test(m))throw new Error('The Supabase key in config.js is not accepted. Copy the anon or publishable key again.');
+  if(/invalid login/i.test(m))throw new Error('Wrong email or password, or this user does not exist yet in Supabase Authentication.');throw new Error(m)}
+ return sess(j)}
 async function token(){if(!S)throw new Error('auth');if(Date.now()>S.exp){try{store(await auth('refresh_token',{refresh_token:S.refresh}))}catch{store(null);showGate();throw new Error('auth')}}return S.access}
 async function api(url,o={}){const t=await token(),r=await fetch(url,{...o,headers:{apikey:K,Authorization:'Bearer '+t,...(o.headers||{})}});
  if(r.status===401){store(null);showGate()}
@@ -93,4 +99,5 @@ $('#dno').onclick=()=>$('#dlg').hidden=true;D.addEventListener('keydown',e=>{if(
 /* nav */
 $('#t1').onclick=()=>setView('list');$('#t2').onclick=()=>{reset();setView('edit')};$('#fab').onclick=()=>{reset();setView('edit')};
 reset();S?showApp():showGate();
+if(placeholder())$('#lerr').textContent='Setup needed: add your Supabase URL and key to config.js.';
 })();

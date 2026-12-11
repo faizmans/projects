@@ -60,3 +60,10 @@ Home page "Shop by type" tiles (portrait crop, 4:5):
 type-cakes.jpg
 type-bowls.jpg
 type-pastries.jpg
+
+ONLINE MEDIA (already built in, needs internet when you open the site)
+- Videos: free Mixkit clips (hero background, "Watch it come together", About page).
+- Photos: a few free Unsplash stock photos fill in for chocolate, black forest and red velvet items.
+- Your own files in this folder ALWAYS win. When you add images/<name>.jpg it replaces the online photo.
+- Stock photos are NOT your real cakes. Replace them with your own before launch.
+

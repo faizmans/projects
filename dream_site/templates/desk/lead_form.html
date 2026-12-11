@@ -1,0 +1,15 @@
+{% extends "desk/base.html" %}{% load dp %}
+{% block title %}Add lead{% endblock %}
+{% block heading %}Add lead{% endblock %}
+{% block actions %}<a class="btn" href="{% url 'desk:lead_import' %}">Import CSV</a><a class="btn" href="{% url 'desk:leads' %}">Cancel</a>{% endblock %}
+{% block content %}
+<div class="page">
+<form method="post" class="card" style="max-width:780px">
+  {% csrf_token %}
+  <p class="note">For calls, walk-ins, portals (99acres, MagicBricks, Housing.com), Instagram and referrals. If the number is already in your pipeline, we add a note to that lead instead of making a duplicate.</p>
+  {% if form.non_field_errors %}<div class="errs">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+  <div class="cols">{% for field in form %}{% include "desk/_field.html" %}{% endfor %}</div>
+  <div class="tools"><button class="btn gold" type="submit">Save lead</button><button class="btn" type="submit" name="again" value="1">Save and add another</button></div>
+</form>
+</div>
+{% endblock %}

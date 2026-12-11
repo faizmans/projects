@@ -17,9 +17,18 @@
   document.addEventListener("DOMContentLoaded", init);
 
   async function init() {
+    initPreloader();
     applyBrand();
+
     const dateInput = document.getElementById("delivery-date");
-    if (dateInput) dateInput.min = new Date().toISOString().split("T")[0];
+    if (dateInput) {
+      const now = new Date();
+      const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+        .toISOString()
+        .split("T")[0];
+      dateInput.min = localToday;
+    }
+
     bindEvents();
 
     // 1. Show cached menu immediately (0ms) or skeletons on first visit
@@ -89,6 +98,10 @@
     if (el) el.href = href;
   }
 
+  function roundMoney(val) {
+    return Math.round(val * 100) / 100;
+  }
+
   function applyBrand() {
     const title = CONFIG.displayTitle || CONFIG.brandName || "Bake Incare";
     document.title = `${title} — ${CONFIG.locationBadge || "Ahmedabad"}`;
@@ -108,18 +121,84 @@
     setHref("hero-wa-link", customMsg);
     setHref("footer-wa-btn", customMsg);
 
-    if (CONFIG.showAgencyCredit) {
-      const footer = document.getElementById("site-footer");
-      if (footer) {
-        footer.textContent = "Crafted by ";
-        const a = document.createElement("a");
-        a.href = "https://instagram.com/zyrac__";
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = "@zyrac__";
-        footer.appendChild(a);
-      }
+    mountAgencyCredit("site-footer");
+  }
+
+  function mountAgencyCredit(containerId) {
+    if (!CONFIG.showAgencyCredit) return;
+    const footer = document.getElementById(containerId);
+    if (!footer) return;
+    footer.replaceChildren();
+
+    const ns = "http://www.w3.org/2000/svg";
+
+    const badge = document.createElement("a");
+    badge.className = "zyrac-badge";
+    badge.href = "https://instagram.com/zyrac__";
+    badge.target = "_blank";
+    badge.rel = "noopener noreferrer";
+    badge.setAttribute("aria-label", "Engineered by @zyrac__ on Instagram");
+
+    // 1. Geometric Z Monogram
+    const mark = document.createElement("span");
+    mark.className = "zyrac-mark";
+    mark.setAttribute("aria-hidden", "true");
+    const zSvg = document.createElementNS(ns, "svg");
+    zSvg.setAttribute("width", "13");
+    zSvg.setAttribute("height", "13");
+    zSvg.setAttribute("viewBox", "0 0 16 16");
+    zSvg.setAttribute("fill", "none");
+    const zPath = document.createElementNS(ns, "path");
+    zPath.setAttribute("class", "zyrac-z-path");
+    zPath.setAttribute("d", "M3.2 3.5H12.8L3.2 12.5H12.8");
+    zPath.setAttribute("stroke", "currentColor");
+    zPath.setAttribute("stroke-width", "2.1");
+    zPath.setAttribute("stroke-linecap", "round");
+    zPath.setAttribute("stroke-linejoin", "round");
+    zSvg.appendChild(zPath);
+    mark.appendChild(zSvg);
+
+    // 2. Kinetic Rolling Handle
+    const copy = document.createElement("span");
+    copy.className = "zyrac-copy";
+    const label = document.createElement("span");
+    label.className = "zyrac-label";
+    label.textContent = "Crafted by";
+
+    const slot = document.createElement("span");
+    slot.className = "zyrac-slot";
+    const hMain = document.createElement("span");
+    hMain.className = "zyrac-handle main";
+    hMain.textContent = "@zyrac__";
+    const hClone = document.createElement("span");
+    hClone.className = "zyrac-handle clone";
+    hClone.setAttribute("aria-hidden", "true");
+    hClone.textContent = "@zyrac__";
+    slot.append(hMain, hClone);
+    copy.append(label, slot);
+
+    // 3. Double-Arrow Portal
+    const arrowWrap = document.createElement("span");
+    arrowWrap.className = "zyrac-arrow";
+    arrowWrap.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 2; i++) {
+      const aSvg = document.createElementNS(ns, "svg");
+      aSvg.setAttribute("width", "12");
+      aSvg.setAttribute("height", "12");
+      aSvg.setAttribute("viewBox", "0 0 16 16");
+      aSvg.setAttribute("fill", "none");
+      const aPath = document.createElementNS(ns, "path");
+      aPath.setAttribute("d", "M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5");
+      aPath.setAttribute("stroke", "currentColor");
+      aPath.setAttribute("stroke-width", "1.8");
+      aPath.setAttribute("stroke-linecap", "round");
+      aPath.setAttribute("stroke-linejoin", "round");
+      aSvg.appendChild(aPath);
+      arrowWrap.appendChild(aSvg);
     }
+
+    badge.append(mark, copy, arrowWrap);
+    footer.appendChild(badge);
   }
 
   function sanitizeHttpsUrl(raw) {
@@ -181,7 +260,7 @@
       id,
       name,
       category: safeText(raw.category || "Cakes", 40),
-      price: Math.round(price * 100) / 100,
+      price: roundMoney(price),
       inStock,
       description: safeText(raw.description || "", 240),
       image: media[0] ? media[0].url : "",
@@ -801,7 +880,7 @@
         items.push({ ...prod, qty });
       }
     }
-    return { count, total: Math.round(total * 100) / 100, items };
+    return { count, total: roundMoney(total), items };
   }
 
   function renderCartBar() {
@@ -854,7 +933,7 @@
 
         const sub = document.createElement("strong");
         sub.className = "tabular";
-        sub.textContent = `${CONFIG.currency}${it.price * it.qty}`;
+        sub.textContent = `${CONFIG.currency}${roundMoney(it.price * it.qty)}`;
 
         right.append(makeQtyControl(it), sub);
         row.append(label, right);
@@ -905,7 +984,7 @@
       `*New Order #${orderRef}*`,
       `Hi ${CONFIG.displayTitle || CONFIG.brandName}, I'd like to place an order:`,
       "",
-      ...items.map((i) => `• ${i.qty}x ${i.name} — ${CONFIG.currency}${i.price * i.qty}`),
+      ...items.map((i) => `• ${i.qty}x ${i.name} — ${CONFIG.currency}${roundMoney(i.price * i.qty)}`),
       "",
       `*Total: ${CONFIG.currency}${total}*`,
       `Name: ${name}`,
@@ -1074,8 +1153,16 @@
     on("checkout-modal", "click", (e) => {
       if (e.target.id === "checkout-modal") closeModal();
     });
+
     on("quickview-modal", "click", (e) => {
-      if (e.target.id === "quickview-modal") closeQuickView();
+      if (e.target.id === "quickview-modal") {
+        closeQuickView();
+        return;
+      }
+      // Close Share tray if clicking elsewhere inside the Quick-View sheet
+      if (!e.target.closest("#qv-share-tray") && !e.target.closest("#qv-share-btn")) {
+        toggleShareTray(false);
+      }
     });
 
     document.addEventListener("keydown", (e) => {
@@ -1100,5 +1187,260 @@
 
     bindAcademyEvents();
     bindShareEvents();
+    bindHeaderGarland();
+    bindReviewDeck();
+  }
+
+  function initPreloader() {
+    const loader = document.getElementById("sketch-preloader");
+    if (!loader) return;
+
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      loader.remove();
+      return;
+    }
+
+    document.body.classList.add("is-loading");
+    const pctEl = document.getElementById("sk-percent");
+    const fillEl = document.getElementById("sk-progress-fill");
+    const labelEl = document.getElementById("sk-stage-label");
+
+    const stages = [
+      { at: 0, text: "Warming the oven" },
+      { at: 38, text: "Piping the glaze" },
+      { at: 74, text: "Freshly baked" }
+    ];
+
+    const duration = 1550;
+    const start = performance.now();
+    let pageReady = document.readyState === "complete";
+    let dismissed = false;
+
+    if (!pageReady) {
+      window.addEventListener("load", () => {
+        pageReady = true;
+      }, { once: true });
+    }
+
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      if (pctEl) pctEl.textContent = "100%";
+      if (fillEl) fillEl.style.width = "100%";
+      if (labelEl) labelEl.textContent = "Ready to serve";
+
+      setTimeout(() => {
+        loader.classList.add("is-exit");
+        document.body.classList.remove("is-loading");
+        setTimeout(() => loader.remove(), 820);
+      }, 160);
+    };
+
+    const tick = (now) => {
+      if (dismissed) return;
+      const elapsed = now - start;
+      const raw = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - raw, 3);
+      let pct = Math.round(eased * 100);
+
+      if (raw >= 1 && !pageReady) pct = 96;
+
+      if (pctEl) pctEl.textContent = `${String(pct).padStart(2, "0")}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      if (labelEl) {
+        const stage = stages.reduce((acc, s) => (pct >= s.at ? s : acc), stages[0]);
+        if (labelEl.textContent !== stage.text) labelEl.textContent = stage.text;
+      }
+
+      if (raw >= 1 && pageReady) {
+        dismiss();
+      } else {
+        requestAnimationFrame(tick);
+      }
+    };
+
+    requestAnimationFrame(tick);
+    setTimeout(dismiss, 2800);
+  }
+
+  function bindHeaderGarland() {
+    const header = document.getElementById("site-header");
+    if (!header) return;
+
+    const progressBar = document.getElementById("nav-progress-bar");
+    const track = document.getElementById("nav-track");
+    const glider = document.getElementById("nav-glider");
+    const navLinks = track ? Array.from(track.querySelectorAll(".nav-link")) : [];
+    let activeLink = null;
+
+    const moveGlider = (el) => {
+      if (!glider || !track) return;
+      if (!el) {
+        glider.classList.remove("is-visible");
+        return;
+      }
+      glider.style.width = `${el.offsetWidth}px`;
+      glider.style.transform = `translateX(${el.offsetLeft}px)`;
+      glider.classList.add("is-visible");
+    };
+
+    navLinks.forEach((link) => {
+      link.addEventListener("mouseenter", () => moveGlider(link));
+      link.addEventListener("focus", () => moveGlider(link));
+    });
+
+    if (track) {
+      track.addEventListener("mouseleave", () => moveGlider(activeLink));
+    }
+
+    const onScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 36);
+      if (progressBar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progressBar.style.width = `${pct}%`;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    window.addEventListener("resize", () => {
+      if (activeLink) moveGlider(activeLink);
+    });
+
+    const sections = ["menu", "academy", "reviews"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (sections.length && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            activeLink = null;
+            navLinks.forEach((a) => {
+              const isMatch = a.dataset.section === id;
+              a.classList.toggle("is-active", isMatch);
+              if (isMatch) activeLink = a;
+            });
+            moveGlider(activeLink);
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+      sections.forEach((s) => io.observe(s));
+    }
+  }
+
+  function bindReviewDeck() {
+    const deck = document.getElementById("note-deck");
+    const stage = deck ? deck.closest(".reviews-stage") : null;
+    const directory = document.getElementById("note-directory");
+    if (!deck) return;
+
+    const cards = Array.from(deck.querySelectorAll(".note-card"));
+    const dirBtns = Array.from(document.querySelectorAll("#note-directory .dir-item"));
+    const counter = document.getElementById("note-counter");
+    const total = cards.length;
+    if (!total) return;
+
+    let current = 0;
+    let isAnimating = false;
+    let touchStartX = 0;
+    let justSwiped = false;
+
+    const syncDeck = () => {
+      cards.forEach((card, idx) => {
+        const pos = (idx - current + total) % total;
+        card.dataset.pos = String(pos);
+      });
+
+      dirBtns.forEach((btn, idx) => {
+        const active = idx === current;
+        btn.classList.remove("is-active");
+        if (active) {
+          void btn.offsetWidth; // Restart the 6s progress hairline cleanly
+          btn.classList.add("is-active");
+        }
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      if (counter) {
+        counter.textContent = `${String(current + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      }
+    };
+
+    const goTo = (nextIdx, animateFlick = true) => {
+      const target = ((nextIdx % total) + total) % total;
+      if (target === current || isAnimating) return;
+
+      if (!animateFlick) {
+        current = target;
+        syncDeck();
+        return;
+      }
+
+      isAnimating = true;
+      const frontCard = cards[current];
+      if (frontCard) frontCard.classList.add("is-dealing");
+
+      setTimeout(() => {
+        if (frontCard) frontCard.classList.remove("is-dealing");
+        current = target;
+        syncDeck();
+        isAnimating = false;
+      }, 240);
+    };
+
+    // Auto-advance in exact sync with the 6s CSS progress bar
+    if (directory) {
+      directory.addEventListener("animationend", (e) => {
+        if (e.animationName === "noteTimer" && !isAnimating) {
+          goTo(current + 1, true);
+        }
+      });
+    }
+
+    // Tap front card to deal next note
+    deck.addEventListener("click", () => {
+      if (justSwiped) {
+        justSwiped = false;
+        return;
+      }
+      goTo(current + 1, true);
+    });
+
+    // Mobile swipe left/right
+    deck.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      justSwiped = false;
+    }, { passive: true });
+
+    deck.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 42) {
+        justSwiped = true;
+        goTo(dx < 0 ? current + 1 : current - 1, true);
+      }
+    }, { passive: true });
+
+    on("note-next", "click", () => goTo(current + 1, true));
+    on("note-prev", "click", () => goTo(current - 1, true));
+
+    dirBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.goto);
+        if (Number.isFinite(idx)) goTo(idx, true);
+      });
+    });
+
+    if (stage) {
+      stage.addEventListener("mouseenter", () => stage.classList.add("is-paused"));
+      stage.addEventListener("mouseleave", () => stage.classList.remove("is-paused"));
+    }
+
+    syncDeck();
   }
 })();

@@ -1,0 +1,28 @@
+{% extends "desk/base.html" %}{% load dp %}
+{% block title %}Reminder rules{% endblock %}
+{% block heading %}Rules and wording{% endblock %}
+{% block actions %}<a class="btn" href="{% url 'desk:reminders' %}">Back to reminders</a>{% endblock %}
+{% block content %}
+<div class="page">
+  <form method="post" class="card">{% csrf_token %}<input type="hidden" name="action" value="rules">
+    <header><h2>When to remind</h2><small>Counted from the last contact in that stage</small></header>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Stage</th><th>Remind after (hours)</th><th>Max messages</th><th>On</th></tr></thead><tbody>
+    {% for r in rows %}<tr><td><b>{{ r.label }}</b></td>
+      <td><input class="inp" type="number" min="1" max="2160" name="gap_{{ r.stage }}" value="{{ r.rule.gap_hours }}" aria-label="Hours for {{ r.label }}" style="max-width:130px"></td>
+      <td><input class="inp" type="number" min="1" max="10" name="max_{{ r.stage }}" value="{{ r.rule.max_nudges }}" aria-label="Maximum messages for {{ r.label }}" style="max-width:100px"></td>
+      <td><input type="checkbox" name="on_{{ r.stage }}" {% if r.rule.active %}checked{% endif %} aria-label="Reminders on for {{ r.label }}"></td></tr>{% endfor %}
+    </tbody></table></div>
+    <p class="note">24 hours = 1 day. When you move a lead to a new stage, its clock and message count start again. A follow-up date you set always makes the lead due, even past the limit. People marked "do not contact" never appear.</p>
+    <button class="btn pri" type="submit">Save rules</button>
+  </form>
+  <form method="post" class="card">{% csrf_token %}<input type="hidden" name="action" value="templates">
+    <header><h2>What to say</h2><small>Use {name}, {property}, {locality}, {broker}</small></header>
+    {% for r in rows %}<div class="cols">
+      <div class="fld"><label for="tb_{{ r.stage }}">{{ r.label }}: buyers, tenants, investors</label><textarea id="tb_{{ r.stage }}" name="tpl_buyer_{{ r.stage }}" rows="4">{{ r.buyer }}</textarea></div>
+      <div class="fld"><label for="ts_{{ r.stage }}">{{ r.label }}: sellers</label><textarea id="ts_{{ r.stage }}" name="tpl_seller_{{ r.stage }}" rows="4">{{ r.seller }}</textarea></div>
+    </div>{% endfor %}
+    <div class="tools"><button class="btn pri" type="submit">Save wording</button></div>
+  </form>
+  <form method="post" class="card" data-confirm="Replace all your wording with the built-in messages?">{% csrf_token %}<input type="hidden" name="action" value="reset"><button class="btn red" type="submit">Reset wording to built-in</button></form>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "desk/base.html" %}{% load dp %}
+{% block title %}Import leads{% endblock %}
+{% block heading %}Import leads{% endblock %}
+{% block actions %}<a class="btn" href="{% url 'desk:lead_import_sample' %}">Sample CSV</a><a class="btn" href="{% url 'desk:leads' %}">Back to leads</a>{% endblock %}
+{% block content %}
+<div class="page">
+{% if preview %}
+  <section class="card">
+    <header><h2>Check before importing</h2><small>{{ preview.filename }}</small></header>
+    <div class="stats3">
+      <div><b>{{ preview.total }}</b><small>Rows in file</small></div>
+      <div class="good"><b>{{ preview.ok }}</b><small>Ready to import</small></div>
+      <div><b>{{ preview.dup }}</b><small>Already in pipeline</small></div>
+      <div class="badc"><b>{{ preview.bad_count }}</b><small>Skipped (see below)</small></div>
+    </div>
+    <p class="note">Columns used: {{ preview.columns }}. Ignored columns: {{ preview.unmapped }}. Imported leads keep their original date and their reminder clock starts today, so old leads do not flood your queue.</p>
+    {% if preview.sample %}<h3 style="margin-top:16px">First rows to import</h3>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Name</th><th>Phone</th><th>Interest</th><th>Source</th><th>Stage</th><th>Property</th><th>Received</th></tr></thead><tbody>
+    {% for r in preview.sample %}<tr><td>{{ r.name }}</td><td>{{ r.phone }}</td><td>{{ r.interest }}</td><td>{{ r.source }}</td><td>{{ r.status }}</td><td>{% if r.property_name %}{{ r.property_name }}{% else %}<small>None</small>{% endif %}</td><td>{{ r.received }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+    {% if preview.bad %}<h3 style="margin-top:16px">Rows that will be skipped</h3>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Row</th><th>Name</th><th>Phone</th><th>Why</th></tr></thead><tbody>
+    {% for r in preview.bad %}<tr><td>{{ r.n }}</td><td>{{ r.name }}</td><td>{{ r.phone }}</td><td class="due late">{% for p in r.problems %}{{ p }} {% endfor %}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+    <form method="post" class="tools" style="margin-top:16px">{% csrf_token %}
+      {% if preview.ok %}<button class="btn gold" type="submit" name="action" value="confirm">Import {{ preview.ok }} lead{{ preview.ok|pluralize }}</button>{% endif %}
+      <button class="btn" type="submit" name="action" value="cancel">Cancel</button></form>
+  </section>
+{% else %}
+  <section class="card" style="max-width:760px">
+    <header><h2>Upload a CSV</h2></header>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="preview">
+      <label class="drop" for="csvfile" id="csvdrop" style="display:block"><b>Choose a CSV file</b><br><small>Export from Excel or Google Sheets as CSV. Up to 2000 rows, 2 MB.</small><input type="file" id="csvfile" name="file" accept=".csv,text/csv" required></label>
+      <div class="cols" style="margin-top:16px">
+        <div class="fld"><label for="isrc">Source for rows that have none</label><select id="isrc" name="source">{% for k, l in sources %}<option value="{{ k }}" {% if k == 'other' %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+        <div class="fld"><label for="iint">Interest for rows that have none</label><select id="iint" name="interest">{% for k, l in interests %}<option value="{{ k }}">{{ l }}</option>{% endfor %}</select></div>
+      </div>
+      <button class="btn gold" type="submit">Check file</button>
+    </form>
+    <h3 style="margin-top:22px">What the file needs</h3>
+    <p class="note">A <b>Name</b> and a <b>Phone</b> column. Optional: Email, Interest, Source, Property, Budget, Notes, Date, Status. Column names are matched loosely (for example "Mobile", "Portal", "Remarks"). Dates like 2026-12-31 or 31/12/2026 work. Nothing is saved until you confirm on the next screen.</p>
+  </section>
+{% endif %}
+</div>
+{% endblock %}

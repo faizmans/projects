@@ -27,7 +27,7 @@
 ## Step 4. Fill in `config.js`
 Open **Project Settings** > **API** (or the **Connect** button) and copy:
 - **Project URL** goes in `supabaseUrl` (looks like `https://abcd1234.supabase.co`)
-- **anon / public key** goes in `supabaseKey`
+- **anon / public key** (long text starting `eyJ`) **or the Publishable key** (starts `sb_publishable_`) goes in `supabaseKey`. Either works.
 
 Never use the `service_role` key anywhere in this site. The anon key is meant to be public; the security rules in step 2 protect the data.
 

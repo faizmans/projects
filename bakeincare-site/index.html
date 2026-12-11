@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://*.supabase.co https://api.qrserver.com https://images.unsplash.com data:; media-src 'self' https://*.supabase.co data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://*.supabase.co https://api.qrserver.com https://images.unsplash.com data:; media-src 'self' https://*.supabase.co data:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; base-uri 'self'; form-action 'none';" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="theme-color" content="#f5f0e8" />
+  <meta name="theme-color" content="#f7f5f0" />
   <title>Bake Incare — Artisanal Home Bakery, Ahmedabad</title>
 
   <meta name="description" content="Handcrafted eggless cakes, bento cakes, brownies & artisanal chocolates by certified home baker Bushra Patel. 500+ orders completed across Ahmedabad." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="manifest" href="manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Bake Incare" />
@@ -30,138 +31,218 @@
   <meta name="twitter:title" content="Bake Incare — Artisanal Home Bakery, Ahmedabad" />
   <meta name="twitter:description" content="Handcrafted eggless cakes, bento cakes, brownies & home-baker workshops by Bushra Patel." />
   <meta name="twitter:image" content="https://YOUR_LIVE_SITE_URL/og-cover.jpg" />
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,50,400..600;1,9..144,50,400..500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-
-
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-lockup">
-        <span class="brand-crest" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3c.9 1.2 1.4 2.1 1.4 2.9a1.4 1.4 0 1 1-2.8 0C10.6 5.1 11.1 4.2 12 3z"></path>
-            <path d="M7 10h10a2 2 0 0 1 2 2v2H5v-2a2 2 0 0 1 2-2z"></path>
-            <path d="M4 14h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z"></path>
-            <line x1="2.5" y1="20.5" x2="21.5" y2="20.5"></line>
-          </svg>
-        </span>
-        <div class="brand-text">
-          <h1 id="brand-name">Bake Incare</h1>
-          <span id="brand-location" class="location-pill">Ahmedabad • Certified Home Baker</span>
+  <!-- Enhanced Hand-Drawn Patisserie Preloader -->
+  <div id="sketch-preloader" class="sketch-preloader" aria-hidden="true">
+    <div class="sketch-stage">
+      <div class="sketch-canvas">
+        <svg class="sketch-cake" viewBox="0 0 180 165" width="176" height="162" fill="none">
+          <defs>
+            <filter id="ink-wobble" x="-12%" y="-12%" width="124%" height="124%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.2" />
+            </filter>
+          </defs>
+
+          <!-- Soft Watercolor Wash Fills (bloom in after ink outline) -->
+          <g class="sk-wash-group">
+            <path class="sk-wash sk-wash-sponge" d="M 52 118 L 54 78 Q 90 71 126 78 L 128 118 Q 90 123 52 118 Z" />
+            <path class="sk-wash sk-wash-glaze" d="M 53 81 Q 63 96 72 82 Q 81 98 90 83 Q 99 98 108 82 Q 117 95 127 81 Q 90 71 53 81 Z" />
+            <ellipse class="sk-wash sk-wash-glow" cx="90" cy="36" rx="14" ry="14" />
+          </g>
+
+          <!-- Hand-Drawn Ink Strokes -->
+          <g filter="url(#ink-wobble)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 1. Ground Shadow Hatch & Pedestal -->
+            <path class="sk-path sk-1" pathLength="100" stroke-width="1.3" opacity="0.35" d="M 46 147 Q 90 151 134 147" />
+            <path class="sk-path sk-1" pathLength="100" stroke-width="2" d="M 32 120 Q 90 127 148 120" />
+            <path class="sk-path sk-1" pathLength="100" stroke-width="1.8" d="M 81 123 Q 78 135 61 142 M 99 123 Q 102 135 119 142" />
+            <path class="sk-path sk-1" pathLength="100" stroke-width="2" d="M 54 142 Q 90 146 126 142" />
+
+            <!-- 2. Cake Body & Layer Line -->
+            <path class="sk-path sk-2" pathLength="100" stroke-width="2.1" d="M 51 119 L 53 77 Q 90 69 127 77 L 129 119" />
+            <path class="sk-path sk-2" pathLength="100" stroke-width="1.2" opacity="0.4" d="M 58 106 Q 90 110 122 106" />
+
+            <!-- 3. Flowing Frosting Drip -->
+            <path class="sk-path sk-3" pathLength="100" stroke-width="2.1" d="M 53 81 Q 63 96 72 82 Q 81 98 90 83 Q 99 98 108 82 Q 117 95 127 81" />
+
+            <!-- 4. Piped Crown Berries (spring pop-in) -->
+            <circle class="sk-berry sk-b1" cx="68" cy="70" r="4.5" stroke-width="1.8" />
+            <circle class="sk-berry sk-b2" cx="112" cy="70" r="4.5" stroke-width="1.8" />
+            <circle class="sk-berry sk-b3" cx="79" cy="68" r="3.4" stroke-width="1.6" />
+            <circle class="sk-berry sk-b4" cx="101" cy="68" r="3.4" stroke-width="1.6" />
+
+            <!-- 5. Candle & Dual-Tone Flame -->
+            <path class="sk-path sk-4" pathLength="100" stroke-width="1.9" d="M 86.5 70 L 86.5 47 L 93.5 47 L 93.5 70" />
+            <path class="sk-path sk-4" pathLength="100" stroke-width="1.2" opacity="0.45" d="M 87 54 L 93 51 M 87 62 L 93 59" />
+            <path class="sk-path sk-flame" pathLength="100" stroke-width="2.1" d="M 90 42 C 83.5 36 86 27 90 20 C 94 27 96.5 36 90 42 Z" />
+            <path class="sk-flame-core" d="M 90 39 C 87.5 36 88.5 31.5 90 28 C 91.5 31.5 92.5 36 90 39 Z" stroke="none" />
+
+            <!-- 6. Warmth Aroma Wisps -->
+            <path class="sk-wisp sk-w1" pathLength="100" stroke-width="1.4" d="M 60 54 Q 55 46 61 38 Q 66 30 61 23" />
+            <path class="sk-wisp sk-w2" pathLength="100" stroke-width="1.4" d="M 121 54 Q 126 46 120 38 Q 115 30 120 23" />
+
+            <!-- 7. Hand-Drawn Twinkle Stars -->
+            <path class="sk-star sk-s1" stroke-width="1.6" d="M 38 72 L 38 64 M 34 68 L 42 68" />
+            <path class="sk-star sk-s2" stroke-width="1.6" d="M 142 68 L 142 60 M 138 64 L 146 64" />
+            <path class="sk-star sk-s3" stroke-width="1.5" d="M 90 12 L 90 6 M 87 9 L 93 9" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Masked Letterpress Wordmark -->
+      <div class="sketch-wordmark">
+        <span class="sk-mask"><span class="sk-title">Bake Incare</span></span>
+        <svg class="sketch-underline" viewBox="0 0 180 14" width="164" height="12" fill="none">
+          <path class="sk-line" pathLength="100" d="M 6 9 Q 54 3 102 8 T 174 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- Live Editorial Progress Track -->
+      <div class="sketch-progress-wrap">
+        <div class="sketch-progress-meta">
+          <span id="sk-stage-label">Warming the oven</span>
+          <span id="sk-percent" class="tabular">00%</span>
         </div>
-      </a>
-
-      <nav class="header-nav" aria-label="Primary">
-        <a href="#menu" class="nav-link">Menu</a>
-        <a href="#academy" class="nav-link">Workshops</a>
-        <a href="#reviews" class="nav-link">Reviews</a>
-        <a id="header-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="nav-link">Custom Order</a>
-        <a href="links.html" class="nav-pill">Links ↗</a>
-      </nav>
+        <div class="sketch-progress-track">
+          <div id="sk-progress-fill" class="sketch-progress-fill"></div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- Slim Mobile Jump Bar (visible only on phones) -->
-    <nav class="mobile-subnav" aria-label="Mobile quick links">
-      <a href="#menu">Menu</a>
-      <a href="#academy">Workshops</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#delivery-info">Custom Cake</a>
-    </nav>
+ <header id="site-header" class="site-header">
+    <div class="container header-shell">
+      <div class="header-bar">
+        <div class="header-surface">
+          <div class="header-inner">
+            <a href="#top" class="brand-lockup">
+              <span class="brand-crest" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c.9 1.2 1.4 2.1 1.4 2.9a1.4 1.4 0 1 1-2.8 0C10.6 5.1 11.1 4.2 12 3z"></path>
+                  <path d="M7 10h10a2 2 0 0 1 2 2v2H5v-2a2 2 0 0 1 2-2z"></path>
+                  <path d="M4 14h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4z"></path>
+                  <line x1="2.5" y1="20.5" x2="21.5" y2="20.5"></line>
+                </svg>
+              </span>
+              <div class="brand-text">
+                <h1 id="brand-name">Bake Incare</h1>
+                <span id="brand-location" class="location-pill">Ahmedabad • Home Bakery</span>
+              </div>
+            </a>
+
+            <nav class="header-nav" aria-label="Primary">
+              <div id="nav-track" class="nav-track">
+                <span id="nav-glider" class="nav-glider" aria-hidden="true"></span>
+                <a href="#menu" class="nav-link" data-section="menu">
+                  <span class="nav-roll"><span class="nav-txt">Menu</span><span class="nav-txt clone" aria-hidden="true">Menu</span></span>
+                </a>
+                <a href="#academy" class="nav-link" data-section="academy">
+                  <span class="nav-roll"><span class="nav-txt">Workshops</span><span class="nav-txt clone" aria-hidden="true">Workshops</span></span>
+                </a>
+                <a href="#reviews" class="nav-link" data-section="reviews">
+                  <span class="nav-roll"><span class="nav-txt">Notes</span><span class="nav-txt clone" aria-hidden="true">Notes</span></span>
+                </a>
+                <a id="header-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="nav-link">
+                  <span class="nav-roll"><span class="nav-txt">Custom Order</span><span class="nav-txt clone" aria-hidden="true">Custom Order</span></span>
+                </a>
+              </div>
+
+              <a href="links.html" class="nav-pill">
+                <span>Links</span>
+                <span class="nav-pill-arrow" aria-hidden="true">↗</span>
+              </a>
+            </nav>
+          </div>
+
+          <nav class="mobile-subnav" aria-label="Mobile quick links">
+            <a href="#menu">Menu</a>
+            <a href="#academy">Workshops</a>
+            <a href="#reviews">Notes</a>
+            <a href="#delivery-info">Custom</a>
+          </nav>
+
+          <!-- Hairline Scroll Progress Thread -->
+          <div class="nav-progress" aria-hidden="true">
+            <span id="nav-progress-bar"></span>
+          </div>
+        </div>
+      </div>
+    </div>
   </header>
 
   <main id="top">
-    <!-- Editorial Broadsheet Hero -->
-    <section class="hero-editorial">
+    <!-- Asymmetric Lookbook Hero -->
+    <section class="hero-section">
       <div class="container">
-        <div class="hero-edition-bar">
-          <span>EDITION — <strong id="hero-today-date">TODAY</strong></span>
-          <span class="edition-sep" aria-hidden="true"></span>
-          <span>SMALL-BATCH HOME PATISSERIE • AHMEDABAD</span>
+        <div class="hero-top">
+          <p class="hero-eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            Baked to order in Ahmedabad · <span id="hero-today-date">TODAY</span>
+          </p>
+          <h2 class="hero-title">
+            Small-batch cakes &amp; chocolates, crafted fresh at home.
+          </h2>
         </div>
 
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <h2 class="hero-title">
-              <span class="line-mask"><span class="line-inner d1">Handcrafted <em>cakes</em></span></span>
-              <span class="line-mask"><span class="line-inner d2"><em>&amp; chocolates</em>, baked</span></span>
-              <span class="line-mask"><span class="line-inner d3">fresh at home.</span></span>
-            </h2>
+        <div class="hero-bento">
+          <!-- Left: Sculptural Photo Feature -->
+          <div class="hero-stage">
+            <figure id="hero-feature" class="feature-plate"></figure>
+          </div>
 
-            <p id="brand-tagline" class="hero-lead fade-in-up"></p>
+          <!-- Right: Grounded Baker's Note & Facts -->
+          <div class="hero-aside">
+            <div class="baker-note">
+              <span class="note-label">From the Kitchen</span>
+              <p id="brand-tagline" class="hero-lead">
+                Handcrafted eggless celebration cakes, pastel bentos, and Belgian chocolate brownies — baked fresh only after you order.
+              </p>
 
-            <div class="hero-actions fade-in-up">
-              <a href="#menu" class="btn-ganache">Explore the Menu ↓</a>
-              <a id="hero-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline">Custom Cake Inquiry</a>
+              <div class="hero-actions">
+                <a href="#menu" class="btn-primary">Browse Menu</a>
+                <a id="hero-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">Custom Cake</a>
+              </div>
             </div>
 
-            <dl class="hero-ledger fade-in-up">
+            <dl class="studio-facts">
               <div>
                 <dt>Home Baker</dt>
                 <dd>Bushra Patel (Certified)</dd>
               </div>
               <div>
-                <dt>Milestone</dt>
-                <dd id="hero-orders-badge">500+ Orders Completed</dd>
+                <dt>Completed</dt>
+                <dd id="hero-orders-badge">500+ Orders</dd>
               </div>
               <div>
                 <dt>Delivery</dt>
                 <dd id="hero-delivery-badge">All Over Ahmedabad</dd>
               </div>
+              <div>
+                <dt>Notice</dt>
+                <dd>24 Hours · 100% Eggless Available</dd>
+              </div>
             </dl>
           </div>
-
-          <!-- Architectural Showcase Stage -->
-          <div class="hero-feature-wrap">
-            <div class="plate-topbar">
-              <span>NO. 01 — DAILY FEATURE</span>
-              <span class="plate-topbar-status">FRESHLY BAKED</span>
-            </div>
-            <figure id="hero-feature" class="feature-plate"></figure>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Authentic Kitchen Promise Strip -->
-    <section class="craft-strip" aria-label="Kitchen standards">
-      <div class="container craft-grid">
-        <div class="craft-item">
-          <span class="craft-num">01</span>
-          <div>
-            <strong>Baked Fresh to Order</strong>
-            <span>Never stored or frozen — please allow 24 hrs notice</span>
-          </div>
-        </div>
-        <div class="craft-item">
-          <span class="craft-num">02</span>
-          <div>
-            <strong>Pure Couverture &amp; Eggless</strong>
-            <span>Real Belgian chocolate with 100% eggless options</span>
-          </div>
-        </div>
-        <div class="craft-item">
-          <span class="craft-num">03</span>
-          <div>
-            <strong>Direct Ahmedabad Delivery</strong>
-            <span>Carefully packed &amp; dispatched from our home studio</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Menu Collection -->
+    <!-- Borderless Gallery Menu -->
     <section id="menu" class="menu-section">
       <div class="container">
         <div class="menu-header">
           <div>
-            <span class="section-kicker">The Collection</span>
-            <h3 class="section-heading">Signature <em>Bakes &amp; Confections</em></h3>
+            <span class="section-kicker">Menu</span>
+            <h3 class="section-heading">Signature Bakes</h3>
           </div>
+
           <div class="search-field">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
@@ -180,60 +261,441 @@
       </div>
     </section>
 
-    <!-- Full-Bleed Dark Espresso Atelier: Home-Baker Training -->
-    <section id="academy" class="academy-section">
+      <!-- Interactive Cake-Box Note Deck -->
+    <section id="reviews" class="reviews-section">
       <div class="container">
-        <div class="academy-topbar">
-          <span>THE ATELIER — HOME BAKER TRAINING</span>
-          <span class="academy-sep" aria-hidden="true"></span>
-          <span>LED BY BUSHRA PATEL • AHMEDABAD</span>
-        </div>
+        <div class="reviews-stage">
+          <!-- Left: Editorial Index & Neighborhood Directory -->
+          <div class="reviews-index">
+            <span class="section-kicker">500+ Orders Completed</span>
+            <h3 class="section-heading">Notes from Ahmedabad</h3>
+            <p class="reviews-rating">4.9 / 5 across WhatsApp &amp; Instagram</p>
 
-        <div class="academy-grid">
-          <div class="academy-copy">
-            <h2 class="academy-title">
-              Learn to bake &amp; build your own <em>home patisserie</em>.
-            </h2>
-            <p class="academy-lead">
-              Practical, small-batch mentorship built from 500+ real customer orders.
-              No guesswork—learn exact measurements, oven control, clean finishes, and how to take paid orders from your own kitchen.
-            </p>
-
-            <div class="track-list" id="academy-tracks" role="radiogroup" aria-label="Select a baking workshop track">
-              <button type="button" class="track-card active" data-track="01 — Eggless Baking Foundations" aria-checked="true">
-                <div class="track-head">
-                  <span class="track-num">01</span>
-                  <span class="track-tag">Beginner Friendly</span>
-                </div>
-                <h3>Eggless Baking Foundations</h3>
-                <p>Soft sponges, temperature control, homemade frostings, brownies, and essential home-kitchen tools.</p>
+            <div id="note-directory" class="note-directory" role="tablist" aria-label="Filter customer notes by area">
+              <button type="button" class="dir-item is-active" data-goto="0" role="tab" aria-selected="true">
+                <span class="dir-num">01</span>
+                <span class="dir-info">
+                  <strong>Kalupur</strong>
+                  <small>Belgian Truffle Cake</small>
+                </span>
+                <span class="dir-bar" aria-hidden="true"><span></span></span>
               </button>
 
-              <button type="button" class="track-card" data-track="02 — Celebration Cakes & Artistry" aria-checked="false">
-                <div class="track-head">
-                  <span class="track-num">02</span>
-                  <span class="track-tag">Hands-On Craft</span>
-                </div>
-                <h3>Celebration Cakes &amp; Artistry</h3>
-                <p>Sharp ganache edges, bento cakes, floral piping, clean layering, and travel-safe assembly.</p>
+              <button type="button" class="dir-item" data-goto="1" role="tab" aria-selected="false">
+                <span class="dir-num">02</span>
+                <span class="dir-info">
+                  <strong>Shahpur</strong>
+                  <small>Pastel Bento Cake</small>
+                </span>
+                <span class="dir-bar" aria-hidden="true"><span></span></span>
               </button>
 
-              <button type="button" class="track-card" data-track="03 — Home-to-Business Blueprint" aria-checked="false">
-                <div class="track-head">
-                  <span class="track-num">03</span>
-                  <span class="track-tag">Pro Mentorship</span>
-                </div>
-                <h3>Home-to-Business Blueprint</h3>
-                <p>Exact recipe costing, menu pricing, packaging, handling custom orders, and growing local clientele.</p>
+              <button type="button" class="dir-item" data-goto="2" role="tab" aria-selected="false">
+                <span class="dir-num">03</span>
+                <span class="dir-info">
+                  <strong>Dariyapur</strong>
+                  <small>Custom Nikah Cake</small>
+                </span>
+                <span class="dir-bar" aria-hidden="true"><span></span></span>
               </button>
+
+              <button type="button" class="dir-item" data-goto="3" role="tab" aria-selected="false">
+                <span class="dir-num">04</span>
+                <span class="dir-info">
+                  <strong>Jamalpur</strong>
+                  <small>Fudge Brownie Box</small>
+                </span>
+                <span class="dir-bar" aria-hidden="true"><span></span></span>
+              </button>
+
+              <button type="button" class="dir-item" data-goto="4" role="tab" aria-selected="false">
+                <span class="dir-num">05</span>
+                <span class="dir-info">
+                  <strong>Khamasa</strong>
+                  <small>Lotus Biscoff Cheesecake</small>
+                </span>
+                <span class="dir-bar" aria-hidden="true"><span></span></span>
+              </button>
+
+              <button type="button" class="dir-item" data-goto="5" role="tab" aria-selected="false">
+                <span class="dir-num">06</span>
+                <span class="dir-info">
+                  <strong>Khanpur</strong>
+                  <small>Assorted Chocolate Hamper</small>
+                </span>
+                <span class="dir-bar" aria-hidden="true"><span></span></span>
+              </button>
+
+              <button type="button" class="dir-item" data-goto="6" role="tab" aria-selected="false">
+                <span class="dir-num">07</span>
+                <span class="dir-info">
+                  <strong>Mirzapur</strong>
+                  <small>Rasmalai Tres Leches</small>
+                </span>
+                <span class="dir-bar" aria-hidden="true"><span></span></span>
+              </button>
+
+              <button type="button" class="dir-item" data-goto="7" role="tab" aria-selected="false">
+                <span class="dir-num">08</span>
+                <span class="dir-info">
+                  <strong>Astodia</strong>
+                  <small>Red Velvet Cream Cheese</small>
+                </span>
+                <span class="dir-bar" aria-hidden="true"><span></span></span>
+              </button>
+
+              <button type="button" class="dir-item" data-goto="8" role="tab" aria-selected="false">
+                <span class="dir-num">09</span>
+                <span class="dir-info">
+                  <strong>Raipur</strong>
+                  <small>Ferrero Rocher Cake</small>
+                </span>
+                <span class="dir-bar" aria-hidden="true"><span></span></span>
+              </button>
+
+              <button type="button" class="dir-item" data-goto="9" role="tab" aria-selected="false">
+                <span class="dir-num">10</span>
+                <span class="dir-info">
+                  <strong>Khadia</strong>
+                  <small>Chocolate Cupcake Box</small>
+                </span>
+                <span class="dir-bar" aria-hidden="true"><span></span></span>
+              </button>
+            </div>
+
+            <div class="deck-controls">
+              <div class="deck-btns">
+                <button id="note-prev" type="button" class="deck-btn" aria-label="Previous note">←</button>
+                <button id="note-next" type="button" class="deck-btn" aria-label="Next note">→</button>
+              </div>
+              <span id="note-counter" class="deck-counter tabular">01 / 10</span>
+              <span class="deck-hint">Tap or swipe card</span>
             </div>
           </div>
 
-          <aside class="academy-card">
-            <div class="academy-card-head">
-              <span class="academy-kicker">UPCOMING BATCHES</span>
+          <!-- Right: Tactile Stacked Stationery Cards -->
+          <div class="note-deck-wrap">
+            <div id="note-deck" class="note-deck" aria-live="polite">
+              <article class="note-card" data-index="0" data-pos="0">
+                <div class="note-card-top">
+                  <span class="note-area">Kalupur</span>
+                  <span class="note-source">WhatsApp Note</span>
+                </div>
+                <p class="note-quote">“Bushra thank you so much! Literally everyone at my sister’s engagement kept asking where the cake was from. My dad never touches chocolate cake because he finds bakery ones too sweet, and he actually took a second slice. So rich and arrived completely intact.”</p>
+                <footer class="note-card-foot">
+                  <div>
+                    <strong>Ayesha M.</strong>
+                    <span>Belgian Truffle Cake</span>
+                  </div>
+                  <span class="note-stamp" aria-hidden="true">Verified</span>
+                </footer>
+              </article>
+
+              <article class="note-card" data-index="1" data-pos="1">
+                <div class="note-card-top">
+                  <span class="note-area">Shahpur</span>
+                  <span class="note-source">WhatsApp Note</span>
+                </div>
+                <p class="note-quote">“Honestly I was a little nervous if the sage green shade would come out right, but the moment I opened the box I couldn’t stop smiling. You nailed the exact colour from my photo and the sponge was still so soft and fresh. Made my friend’s birthday so special!”</p>
+                <footer class="note-card-foot">
+                  <div>
+                    <strong>Riya Shah</strong>
+                    <span>Pastel Bento Cake</span>
+                  </div>
+                  <span class="note-stamp" aria-hidden="true">Verified</span>
+                </footer>
+              </article>
+
+              <article class="note-card" data-index="2" data-pos="2">
+                <div class="note-card-top">
+                  <span class="note-area">Dariyapur</span>
+                  <span class="note-source">WhatsApp Note</span>
+                </div>
+                <p class="note-quote">“Still not over how pretty the two-tier cake looked on the stage. Usually tall celebration cakes look nice in photos and taste average, but this one was super moist inside. Half the guests couldn’t even believe it was 100% eggless.”</p>
+                <footer class="note-card-foot">
+                  <div>
+                    <strong>Farhan &amp; Sana</strong>
+                    <span>Custom Nikah Cake</span>
+                  </div>
+                  <span class="note-stamp" aria-hidden="true">Verified</span>
+                </footer>
+              </article>
+
+              <article class="note-card" data-index="3" data-pos="3">
+                <div class="note-card-top">
+                  <span class="note-area">Jamalpur</span>
+                  <span class="note-source">Instagram DM</span>
+                </div>
+                <p class="note-quote">“Ordered a box of 6 brownies for a family dinner and my cousins finished it before we even served the main course. Proper crackly top and super gooey inside, not that dry cakey stuff you get outside. Definitely ordering again next weekend.”</p>
+                <footer class="note-card-foot">
+                  <div>
+                    <strong>Heena Patel</strong>
+                    <span>Fudge Brownie Box</span>
+                  </div>
+                  <span class="note-stamp" aria-hidden="true">Repeat Order</span>
+                </footer>
+              </article>
+
+              <article class="note-card" data-index="4" data-pos="4">
+                <div class="note-card-top">
+                  <span class="note-area">Khamasa</span>
+                  <span class="note-source">WhatsApp Note</span>
+                </div>
+                <p class="note-quote">“Just had a bite and had to message you immediately. The Biscoff layer isn’t stingy at all and the cream cheese part is so light, didn’t feel heavy after dinner. Thank you for managing it on short notice too, really saved my anniversary plan!”</p>
+                <footer class="note-card-foot">
+                  <div>
+                    <strong>Zainab K.</strong>
+                    <span>Lotus Biscoff Cheesecake</span>
+                  </div>
+                  <span class="note-stamp" aria-hidden="true">Verified</span>
+                </footer>
+              </article>
+
+              <article class="note-card" data-index="5" data-pos="5">
+                <div class="note-card-top">
+                  <span class="note-area">Khanpur</span>
+                  <span class="note-source">WhatsApp Note</span>
+                </div>
+                <p class="note-quote">“Gifted the festive chocolate boxes to my relatives and got three calls by evening asking for your number. The roasted almond and hazelnut ones tasted way better than store-bought brands. Neat packing too, nothing melted even in the afternoon heat.”</p>
+                <footer class="note-card-foot">
+                  <div>
+                    <strong>Devansh Mehta</strong>
+                    <span>Assorted Chocolate Hamper</span>
+                  </div>
+                  <span class="note-stamp" aria-hidden="true">Verified</span>
+                </footer>
+              </article>
+
+              <article class="note-card" data-index="6" data-pos="6">
+                <div class="note-card-top">
+                  <span class="note-area">Mirzapur</span>
+                  <span class="note-source">Instagram DM</span>
+                </div>
+                <p class="note-quote">“My dadi is super picky with sweets and she literally scraped her bowl clean. It had proper kesar and elaichi flavour, not that artificial essence taste. So glad we finally found a home baker nearby who keeps the sweetness balanced.”</p>
+                <footer class="note-card-foot">
+                  <div>
+                    <strong>Mariyam S.</strong>
+                    <span>Rasmalai Tres Leches</span>
+                  </div>
+                  <span class="note-stamp" aria-hidden="true">Repeat Order</span>
+                </footer>
+              </article>
+
+              <article class="note-card" data-index="7" data-pos="7">
+                <div class="note-card-top">
+                  <span class="note-area">Astodia</span>
+                  <span class="note-source">WhatsApp Note</span>
+                </div>
+                <p class="note-quote">“Most bakeries put plain whipped cream on red velvet, so tasting real tangy cream cheese frosting after so long was such a relief. Cut it at midnight for my mom’s birthday and she loved that it wasn’t overloaded with red colour.”</p>
+                <footer class="note-card-foot">
+                  <div>
+                    <strong>Nidhi &amp; Parth</strong>
+                    <span>Red Velvet Cream Cheese</span>
+                  </div>
+                  <span class="note-stamp" aria-hidden="true">Verified</span>
+                </footer>
+              </article>
+
+              <article class="note-card" data-index="8" data-pos="8">
+                <div class="note-card-top">
+                  <span class="note-area">Raipur</span>
+                  <span class="note-source">WhatsApp Note</span>
+                </div>
+                <p class="note-quote">“The hazelnut crunch inside this cake is next level. Ordered 1kg for my nephew’s birthday and even the adults were fighting over the last pieces. Packing was solid too, reached Raipur without a single smudge on the writing.”</p>
+                <footer class="note-card-foot">
+                  <div>
+                    <strong>Sadiq Mansuri</strong>
+                    <span>Ferrero Rocher Cake</span>
+                  </div>
+                  <span class="note-stamp" aria-hidden="true">Verified</span>
+                </footer>
+              </article>
+
+              <article class="note-card" data-index="9" data-pos="9">
+                <div class="note-card-top">
+                  <span class="note-area">Khadia</span>
+                  <span class="note-source">Instagram DM</span>
+                </div>
+                <p class="note-quote">“Picked up the cupcake box for my daughter’s school friends and the kids went crazy over the frosting swirls. I stole one for myself with evening chai and the chocolate ganache was so smooth. Thank you Bushra for always being so patient with my customisations!”</p>
+                <footer class="note-card-foot">
+                  <div>
+                    <strong>Kinjal Desai</strong>
+                    <span>Chocolate Cupcake Box</span>
+                  </div>
+                  <span class="note-stamp" aria-hidden="true">Repeat Order</span>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- Interactive Patisserie Recipe Binder & Wax-Sealed Studio Pass -->
+    <section id="academy" class="academy-wrap">
+      <div class="container">
+        <div class="atelier-mast">
+          <span class="atelier-tag">The Atelier · Home Baker Training</span>
+          <span class="atelier-rule" aria-hidden="true"></span>
+          <span class="atelier-loc">Ahmedabad Studio &amp; Online</span>
+        </div>
+
+        <div class="atelier-intro">
+          <h2 class="academy-title">
+            Learn to bake &amp; run your own home kitchen.
+          </h2>
+          <p class="academy-lead">
+            Small-batch practical mentorship built from 500+ real customer orders. Exact measurements, oven control, clean ganache finishes, and pricing your menu with confidence.
+          </p>
+        </div>
+
+        <div class="academy-grid">
+          <!-- Left: Physical 3-Tab Recipe Folder -->
+          <div class="atelier-binder">
+            <!-- Staggered Folder Tabs (wired directly to existing app.js #academy-tracks) -->
+            <div class="folder-tabs" id="academy-tracks" role="radiogroup" aria-label="Select a baking workshop track">
+              <button type="button" class="track-card active" data-idx="0" data-track="01 — Eggless Baking Foundations" aria-checked="true">
+                <span class="tab-num">01</span>
+                <span class="tab-name">Foundations</span>
+              </button>
+              <button type="button" class="track-card" data-idx="1" data-track="02 — Celebration Cakes & Artistry" aria-checked="false">
+                <span class="tab-num">02</span>
+                <span class="tab-name">Cake Artistry</span>
+              </button>
+              <button type="button" class="track-card" data-idx="2" data-track="03 — Home-to-Business Blueprint" aria-checked="false">
+                <span class="tab-num">03</span>
+                <span class="tab-name">Business</span>
+              </button>
+            </div>
+
+            <!-- Layered Paper Folder Body -->
+            <div class="folder-body">
+              <!-- Sheet 01: Foundations -->
+              <article class="recipe-sheet" data-sheet="0">
+                <div class="sheet-top">
+                  <div>
+                    <span class="sheet-code">CURRICULUM NO. 01 · BEGINNER FRIENDLY</span>
+                    <h3>Eggless Baking Foundations</h3>
+                  </div>
+                  <!-- Self-Drawing Whisk & Bowl Ink Sketch -->
+                  <svg class="sheet-sketch" viewBox="0 0 84 84" width="72" height="72" fill="none" aria-hidden="true">
+                    <path class="ink-stroke s1" pathLength="100" d="M16 48 C16 66 28 74 42 74 C56 74 68 66 68 48 Z" />
+                    <path class="ink-stroke s2" pathLength="100" d="M12 48 L72 48" />
+                    <path class="ink-stroke s3" pathLength="100" d="M48 47 L66 14" />
+                    <path class="ink-stroke s4" pathLength="100" d="M48 47 C40 34 48 20 62 18 C58 32 54 40 48 47 Z" />
+                    <path class="ink-stroke s4" pathLength="100" d="M48 47 C44 31 54 22 65 20" />
+                  </svg>
+                </div>
+
+                <p class="sheet-desc">
+                  Master soft eggless sponges, exact OTG &amp; convection temperature control, homemade frostings, crackly-top brownies, and the only home-kitchen tools actually worth buying.
+                </p>
+
+                <ul class="sheet-checklist">
+                  <li>100% eggless sponge &amp; fudge brownie science</li>
+                  <li>Oven calibration so cakes never sink or dome</li>
+                  <li>Scratch chocolate ganache &amp; silky frostings</li>
+                  <li>Printed take-home recipe booklet included</li>
+                </ul>
+
+                <dl class="bench-specs">
+                  <div><dt>Level</dt><dd>Complete Beginner</dd></div>
+                  <div><dt>Batch Size</dt><dd>Small · Personal Focus</dd></div>
+                  <div><dt>Format</dt><dd>Ahmedabad / Online</dd></div>
+                </dl>
+              </article>
+
+              <!-- Sheet 02: Cake Artistry -->
+              <article class="recipe-sheet" data-sheet="1">
+                <div class="sheet-top">
+                  <div>
+                    <span class="sheet-code">CURRICULUM NO. 02 · HANDS-ON CRAFT</span>
+                    <h3>Celebration Cakes &amp; Artistry</h3>
+                  </div>
+                  <!-- Self-Drawing Two-Tier Cake & Piping Ink Sketch -->
+                  <svg class="sheet-sketch" viewBox="0 0 84 84" width="72" height="72" fill="none" aria-hidden="true">
+                    <path class="ink-stroke s1" pathLength="100" d="M14 70 L70 70" />
+                    <path class="ink-stroke s2" pathLength="100" d="M20 70 L20 46 L64 46 L64 70" />
+                    <path class="ink-stroke s3" pathLength="100" d="M29 46 L29 26 L55 26 L55 46" />
+                    <path class="ink-stroke s4" pathLength="100" d="M29 31 Q35 37 42 31 Q49 37 55 31" />
+                    <path class="ink-stroke s4" pathLength="100" d="M42 26 L42 15 M38 19 L42 14 L46 19" />
+                  </svg>
+                </div>
+
+                <p class="sheet-desc">
+                  Learn razor-sharp Belgian ganache edges, pastel bento cakes, natural colour matching, delicate floral piping, and heat-safe layering built for Ahmedabad summers.
+                </p>
+
+                <ul class="sheet-checklist">
+                  <li>Stable whipped cream &amp; sharp truffle edges</li>
+                  <li>Pastel bento cakes &amp; exact reference colour matching</li>
+                  <li>Floral piping, clean tier doweling &amp; finishing</li>
+                  <li>Travel-safe boxing for local Ahmedabad delivery</li>
+                </ul>
+
+                <dl class="bench-specs">
+                  <div><dt>Level</dt><dd>Hobby / Home Baker</dd></div>
+                  <div><dt>Focus</dt><dd>Live Finishing &amp; Craft</dd></div>
+                  <div><dt>Format</dt><dd>Ahmedabad / Online</dd></div>
+                </dl>
+              </article>
+
+              <!-- Sheet 03: Home-to-Business Blueprint -->
+              <article class="recipe-sheet" data-sheet="2">
+                <div class="sheet-top">
+                  <div>
+                    <span class="sheet-code">CURRICULUM NO. 03 · 1-ON-1 MENTORSHIP</span>
+                    <h3>Home-to-Business Blueprint</h3>
+                  </div>
+                  <!-- Self-Drawing Ribbon Cake Box & Ledger Ink Sketch -->
+                  <svg class="sheet-sketch" viewBox="0 0 84 84" width="72" height="72" fill="none" aria-hidden="true">
+                    <path class="ink-stroke s1" pathLength="100" d="M18 34 L66 34 L66 68 L18 68 Z" />
+                    <path class="ink-stroke s2" pathLength="100" d="M14 26 L70 26 L70 34 L14 34 Z" />
+                    <path class="ink-stroke s3" pathLength="100" d="M42 26 L42 68" />
+                    <path class="ink-stroke s4" pathLength="100" d="M42 26 C32 14 24 22 36 26 M42 26 C52 14 60 22 48 26" />
+                  </svg>
+                </div>
+
+                <p class="sheet-desc">
+                  Turn your home oven into a profitable studio. Exact recipe costing, confident menu pricing, local packaging sourcing in Ahmedabad, and handling custom WhatsApp orders smoothly.
+                </p>
+
+                <ul class="sheet-checklist">
+                  <li>Ingredient costing &amp; healthy profit margin sheet</li>
+                  <li>Ahmedabad packaging &amp; raw material sourcing guide</li>
+                  <li>Advance payment &amp; custom-order WhatsApp flow</li>
+                  <li>Direct 1-on-1 Q&amp;A with Bushra Patel</li>
+                </ul>
+
+                <dl class="bench-specs">
+                  <div><dt>Level</dt><dd>Ready to Sell</dd></div>
+                  <div><dt>Guidance</dt><dd>Direct with Bushra</dd></div>
+                  <div><dt>Format</dt><dd>Ahmedabad / Online</dd></div>
+                </dl>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Wax-Sealed Studio Admission Pass -->
+          <aside class="atelier-ticket">
+            <div class="ticket-stub">
+              <div class="ticket-stub-top">
+                <span class="ticket-serial mono">PASS · AMD-2026</span>
+                <span class="ticket-badge">Limited Seats</span>
+              </div>
               <h3>Request Syllabus &amp; Fees</h3>
-              <p>Select a track and send a quick note to receive upcoming batch dates on WhatsApp.</p>
+              <p>Select a folder tab and send your details to receive upcoming batch dates on WhatsApp.</p>
+
+              <!-- Tactile Stamped Wax Seal -->
+              <div class="wax-seal" aria-hidden="true">
+                <span>BP</span>
+              </div>
+            </div>
+
+            <div class="ticket-perf" aria-hidden="true">
+              <span class="perf-notch left"></span>
+              <span class="perf-line"></span>
+              <span class="perf-notch right"></span>
             </div>
 
             <form id="academy-form" class="academy-form">
@@ -244,7 +706,10 @@
 
               <div class="ac-field">
                 <label for="ac-name">Your Name</label>
-                <input type="text" id="ac-name" maxlength="80" placeholder="e.g. Ayesha Khan" required />
+                <div class="ink-input-wrap">
+                  <input type="text" id="ac-name" maxlength="80" placeholder="e.g. Ayesha Khan" required />
+                  <span class="ink-underline" aria-hidden="true"></span>
+                </div>
               </div>
 
               <div class="ac-field">
@@ -257,90 +722,44 @@
 
               <div class="ac-field">
                 <label for="ac-level">Current Experience</label>
-                <select id="ac-level">
-                  <option value="Complete Beginner">Complete Beginner (Never baked professionally)</option>
-                  <option value="Hobby Baker">Hobby Baker (Bake at home, want to start selling)</option>
-                  <option value="Existing Home Baker">Home Baker (Want to upgrade finishing &amp; pricing)</option>
-                </select>
+                <div class="ac-select-wrap">
+                  <select id="ac-level">
+                    <option value="Complete Beginner">Complete Beginner — Starting fresh</option>
+                    <option value="Hobby Baker">Hobby Baker — Ready to take orders</option>
+                    <option value="Existing Home Baker">Home Baker — Upgrading craft &amp; pricing</option>
+                  </select>
+                </div>
               </div>
 
               <button type="submit" class="btn-atelier">
-                Inquire for Training on WhatsApp →
+                <span>Inquire on WhatsApp</span>
+                <span class="btn-atelier-arrow" aria-hidden="true">→</span>
               </button>
-              <p class="ac-footnote">Small batch sizes • Personal guidance from Bushra Patel</p>
+              <p class="ac-footnote">Small batch sizes · Direct guidance from Bushra Patel</p>
             </form>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- Editorial Client Reviews -->
-    <section id="reviews" class="reviews-section">
-      <div class="container">
-        <div class="reviews-header">
-          <div>
-            <span class="section-kicker">500+ Orders Completed Alhamdulillah</span>
-            <h3 class="section-heading">Notes from <em>Ahmedabad Tables</em></h3>
-          </div>
-          <div class="reviews-summary">
-            <div class="star-row" aria-label="5 out of 5 stars">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <span>4.9 / 5 Verified WhatsApp &amp; IG Reviews</span>
-          </div>
-        </div>
-
-        <div class="reviews-ledger">
-          <article class="review-col">
-            <p class="review-quote">“Ordered the Belgian Truffle for my sister’s engagement in Prahladnagar. Not overly sweet like bakery cakes—pure dark chocolate and arrived right on time.”</p>
-            <footer class="review-meta">
-              <strong>Ayesha M.</strong>
-              <span>Prahladnagar • Belgian Truffle Cake</span>
-            </footer>
-          </article>
-
-          <article class="review-col">
-            <p class="review-quote">“The sage heart bento cake looked straight out of Pinterest. Bushra matched the exact shade I sent on WhatsApp and the sponge stayed super soft.”</p>
-            <footer class="review-meta">
-              <strong>Riya Shah</strong>
-              <span>Satellite • Pastel Bento Cake</span>
-            </footer>
-          </article>
-
-          <article class="review-col">
-            <p class="review-quote">“We’ve ordered brownies and cheesecake jars three times now. Consistent quality every single time—easily our go-to home baker in Ahmedabad.”</p>
-            <footer class="review-meta">
-              <strong>Zainab &amp; Danish</strong>
-              <span>Navrangpura • Brownie Box &amp; Jars</span>
-            </footer>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Custom Cake Concierge -->
+    <!-- Calm Custom Cake Invitation -->
     <section id="delivery-info" class="concierge-wrap">
       <div class="container">
-        <div class="concierge-atelier">
-          <div class="concierge-inner">
-            <div class="concierge-text">
-              <span class="concierge-kicker">Bespoke Studio • Bushra Patel</span>
-              <h3>Planning a custom cake for a birthday, nikah, or celebration?</h3>
-              <p>Share your theme, weight, and flavor notes directly on WhatsApp. Freshly handcrafted and delivered across Ahmedabad.</p>
-            </div>
-            <a id="footer-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-cream">
-              Message Bushra →
-            </a>
+        <div class="concierge-band">
+          <div class="concierge-text">
+            <span class="section-kicker">Custom Orders</span>
+            <h3>Planning a cake for a birthday, nikah, or family dinner?</h3>
+            <p>Share your theme, weight, and flavor notes on WhatsApp. Handcrafted fresh and delivered across Ahmedabad.</p>
           </div>
+          <a id="footer-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Message Bushra →
+          </a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Floating Frosted Bag Dock -->
   <aside id="cart-bar" class="cart-bar hidden" aria-label="Order bag summary">
     <div class="cart-bar-left">
       <span id="cart-count" class="cart-count">0 items</span>
@@ -349,16 +768,14 @@
     <button id="open-checkout-btn" type="button" class="btn-dock">Review &amp; Pay →</button>
   </aside>
 
-  
   <!-- Quick-View Bottom Sheet / Modal -->
   <div id="quickview-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qv-title">
     <div class="modal-sheet quickview-sheet">
       <div class="sheet-handle" aria-hidden="true"></div>
 
-      <!-- Floating Top Controls: Share + Close -->
       <div class="qv-top-actions">
         <button id="qv-share-btn" type="button" class="qv-share-pill" aria-expanded="false" aria-controls="qv-share-tray" aria-label="Share this bake">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
             <polyline points="16 6 12 2 8 6"></polyline>
             <line x1="12" y1="2" x2="12" y2="15"></line>
@@ -368,10 +785,9 @@
         <button id="close-qv-btn" type="button" class="close-btn" aria-label="Close details">✕</button>
       </div>
 
-      <!-- Frosted Glass Share Tray -->
       <div id="qv-share-tray" class="qv-share-tray hidden" role="region" aria-label="Share options">
         <div class="qv-share-head">
-          <span>Send this bake to family or friends</span>
+          <span>Share this bake</span>
           <span id="qv-share-link-preview" class="mono"></span>
         </div>
         <div class="qv-share-actions">
@@ -421,6 +837,7 @@
       </div>
     </div>
   </div>
+
   <!-- Checkout Bottom Sheet / Modal -->
   <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet">
@@ -428,7 +845,7 @@
       <div class="modal-header">
         <div>
           <h2 id="modal-title">Order Summary</h2>
-          <p class="modal-sub">Ref: <strong id="order-ref" class="mono"></strong> • Delivery All Over Ahmedabad</p>
+          <p class="modal-sub">Ref: <strong id="order-ref" class="mono"></strong> · Delivery All Over Ahmedabad</p>
         </div>
         <button id="close-modal-btn" type="button" class="close-btn" aria-label="Close">✕</button>
       </div>

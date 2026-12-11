@@ -8,6 +8,7 @@ try{bag=JSON.parse(localStorage.getItem('s55bag')||'{}')}catch{}
 const saveBag=()=>{try{localStorage.setItem('s55bag',JSON.stringify(bag))}catch{}};
 const media=(m,c)=>{const e=el(m.type==='video'?'video':'img',c);e.src=safe(m.url);if(m.type==='video'){e.muted=e.loop=e.playsInline=true;e.preload='metadata'}else{e.alt='';e.loading='lazy'}return e};
 const get=id=>items.find(i=>i.id===id);
+const hdr=()=>{const h={apikey:C.supabaseKey};if(!/^sb_/.test(C.supabaseKey))h.Authorization='Bearer '+C.supabaseKey;return h};
 /* ---- QR generator: byte mode, ECC M, versions 1-10 (UPI links fit in v5-v7) ---- */
 const qrMatrix=txt=>{
  const data=[...new TextEncoder().encode(txt)],ECC=[0,10,16,26,18,24,16,18,22,22,26],BLK=[0,1,1,1,2,2,4,4,4,5,5];
@@ -49,7 +50,7 @@ const qrSvg=t=>{const m=qrMatrix(t),n=m.length,NS='http://www.w3.org/2000/svg',s
 function skeleton(){const g=$('#grid');g.replaceChildren(...Array.from({length:4},()=>el('div','sk')))}
 async function load(){
  try{const c=JSON.parse(localStorage.getItem('s55cat')||'null');if(c){items=c;draw();feature();deep()}else skeleton()}catch{skeleton()}
- try{const r=await fetch(C.supabaseUrl+'/rest/v1/products?select=*&order=created_at.desc',{headers:{apikey:C.supabaseKey,Authorization:'Bearer '+C.supabaseKey}});
+ try{const r=await fetch(C.supabaseUrl+'/rest/v1/products?select=*&order=created_at.desc',{headers:hdr()});
   if(!r.ok)throw 0;items=await r.json();try{localStorage.setItem('s55cat',JSON.stringify(items))}catch{}
   draw();feature();deep()}catch{if(!items.length)$('#grid').replaceChildren(el('p','note','The collection is being refreshed. Message Saniya on WhatsApp for the latest pieces.'))}
 }
@@ -66,7 +67,7 @@ function card(i,n){
  put();b.onpointerenter=e=>{if(e.pointerType==='mouse'&&ms.length>1)tm=setInterval(()=>{k=(k+1)%ms.length;put()},1100)};
  b.onpointerleave=()=>{clearInterval(tm);if(k){k=0;put()}};
  b.append(w,el('h3',null,i.name),el('p',null,money(i.price)+(i.category?' · '+i.category:'')));b.onclick=()=>quick(i.id);return b}
-function feature(){if(!items.length)return;const d=Math.floor(Date.now()/864e5),i=items[d%items.length],f=$('#feature');
+function feature(){dispatchEvent(new CustomEvent('s55items',{detail:items}));if(!items.length)return;const d=Math.floor(Date.now()/864e5),i=items[d%items.length],f=$('#feature');
  f.hidden=false;f.href='?item='+i.id;const m=(i.media||[])[0];f.querySelector('.fimg').replaceChildren(...(m&&m.type!=='video'?[media(m)]:[]));
  f.querySelector('strong').textContent=i.name;f.querySelector('.fmeta span').textContent=money(i.price)}
 function open(node){const s=$('#sheet');s.replaceChildren(el('div','grab'),node);s.hidden=$('#scrim').hidden=false;s.scrollTop=0}
@@ -114,4 +115,5 @@ $('#svc').replaceChildren(...S.map(([a,b],k)=>{const x=el('button',k?'':'on');x.
 $('#isend').onclick=()=>window.open(wa('Hi Saniya, inquiry for '+svc+'.\nName: '+$('#iname').value.trim()+'\n'+$('#inote').value.trim()),'_blank','noopener');
 $('#search').oninput=e=>{q=e.target.value.toLowerCase().trim();draw()};
 $('#dock').onclick=checkout;$('#scrim').onclick=close;D.onkeydown=e=>{if(e.key==='Escape')close()};
+addEventListener('s55open',e=>quick(e.detail));
 load()})();
