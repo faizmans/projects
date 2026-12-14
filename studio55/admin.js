@@ -53,7 +53,7 @@ function reset(){queue.forEach(m=>m.preview&&URL.revokeObjectURL(m.preview));edi
 function openEdit(i){if(!i){reset();setView('edit');return}
  reset();edit=i;$('#et').textContent='Edit Dress';$('#nm').value=i.name;$('#cat').value=i.category||'';$('#pr').value=i.price;$('#sz').value=i.sizes||'';$('#ds').value=i.description||'';$('#ok').checked=i.in_stock;
  queue=(i.media||[]).map(m=>({url:m.url,type:m.type,old:true}));counter();chips();drawQ();setView('edit')}
-const counter=()=>$('#cc').textContent=$('#ds').value.length+' / 240';
+const counter=()=>$('#cc').textContent=$('#ds').value.length+' / 600';
 function drawQ(){$('#queue').replaceChildren(...queue.map((m,k)=>{const b=el('button','qi'+(k?'':' cover'));b.type='button';b.append(mediaEl({url:m.preview||m.url,type:m.type}));if(!k)b.append(el('span','cv','Cover'));
  b.onclick=()=>{if(k){queue.unshift(queue.splice(k,1)[0]);drawQ()}};
  const x=el('span','qx','×');x.onclick=e=>{e.stopPropagation();const[r]=queue.splice(k,1);if(r.old)removed.push(r.url);else URL.revokeObjectURL(r.preview);drawQ()};b.append(x);return b}));

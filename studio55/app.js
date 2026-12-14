@@ -61,24 +61,49 @@ function draw(){
  $('#grid').replaceChildren(...(list.length?list.map((i,n)=>card(i,n)):[el('p','note',items.length?'Nothing matches that search.':'New pieces arrive often. Check back soon.')]));dock();
 }
 function card(i,n){
- const ms=Array.isArray(i.media)?i.media:[],b=el('button','card'+(i.in_stock?'':' sold'));b.style.animationDelay=Math.min(n*60,400)+'ms';
- const w=el('div','cimg');let k=0,tm;const ct=el('span','chip ct',ms.length>1?'1 / '+ms.length:'');
- const put=()=>{w.replaceChildren(...(ms[k]?[media(ms[k])]:[]),el('span','chip st',i.in_stock?'In Stock':'Sold Out'));if(ms.length>1)w.append(ct);if(ms[k]&&ms[k].type==='video'){w.append(el('span','chip ct','Video'));w.firstChild.play().catch(()=>{})}ct.textContent=(k+1)+' / '+ms.length};
- put();b.onpointerenter=e=>{if(e.pointerType==='mouse'&&ms.length>1)tm=setInterval(()=>{k=(k+1)%ms.length;put()},1100)};
- b.onpointerleave=()=>{clearInterval(tm);if(k){k=0;put()}};
+ const ms=(Array.isArray(i.media)?i.media:[]).filter(m=>m&&safe(m.url)),b=el('button','card'+(i.in_stock?'':' sold'));b.type='button';b.style.animationDelay=Math.min(n*60,400)+'ms';
+ const w=el('div','cimg'),stack=el('div','stack'),dots=el('div','dots'),ct=el('span','chip ct'),layers=[];let k=0,tm=0,live=false;
+ ms.forEach(()=>dots.append(el('i')));dots.hidden=ms.length<2;
+ const layer=j=>{if(!layers[j]){const m=ms[j],e=media(m,'ly');if(m.type==='video'){e.loop=false;e.src=e.src.split('#')[0]+'#t=0.1'}else e.loading='eager';layers[j]=e;stack.append(e)}return layers[j]};
+ const paint=(j,play)=>{k=j;layer(j);layers.forEach((e,x)=>{if(!e)return;e.classList.toggle('on',x===j);if(e.tagName==='VIDEO'){if(x===j&&play){e.currentTime=0;e.play().catch(()=>{})}else e.pause()}});
+  [...dots.children].forEach((d,x)=>d.classList.toggle('on',x===j));const v=ms[j].type==='video';ct.textContent=(ms.length>1?(j+1)+' / '+ms.length:'')+(v?(ms.length>1?' · ':'')+'Video':'');ct.hidden=!ct.textContent};
+ const step=()=>{if(live){paint((k+1)%ms.length,true);wait()}};
+ const wait=()=>{if(!live)return;clearTimeout(tm);if(ms[k].type==='video'){const v=layers[k],go=()=>{v.removeEventListener('ended',go);clearTimeout(tm);step()};v.addEventListener('ended',go);tm=setTimeout(go,6000)}else tm=setTimeout(step,1500)};
+ const start=()=>{if(ms.length<2||live)return;live=true;layer((k+1)%ms.length);paint(k,true);wait()};
+ const stop=()=>{if(!live)return;live=false;clearTimeout(tm);paint(0,false)};
+ if(ms.length)paint(0,false);
+ w.append(stack,dots,el('span','chip st',i.in_stock?'In Stock':'Sold Out'),ct);
+ b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')start()});b.addEventListener('pointerleave',stop);b.addEventListener('focus',start);b.addEventListener('blur',stop);
  b.append(w,el('h3',null,i.name),el('p',null,money(i.price)+(i.category?' · '+i.category:'')));b.onclick=()=>quick(i.id);return b}
 function feature(){dispatchEvent(new CustomEvent('s55items',{detail:items}));if(!items.length)return;const d=Math.floor(Date.now()/864e5),i=items[d%items.length],f=$('#feature');
  f.hidden=false;f.href='?item='+i.id;const m=(i.media||[])[0];f.querySelector('.fimg').replaceChildren(...(m&&m.type!=='video'?[media(m)]:[]));
  f.querySelector('strong').textContent=i.name;f.querySelector('.fmeta span').textContent=money(i.price)}
 function open(node){const s=$('#sheet');s.replaceChildren(el('div','grab'),node);s.hidden=$('#scrim').hidden=false;s.scrollTop=0}
-function close(){$('#sheet').hidden=$('#scrim').hidden=true;$('#sheet').replaceChildren()}
-function quick(id,shared){const i=get(id);if(!i)return;const ms=i.media||[],n=el('div');
+function close(){qnav=null;$('#sheet').hidden=$('#scrim').hidden=true;$('#sheet').replaceChildren()}
+let qnav=null;
+function quick(id,shared){const i=get(id);if(!i)return;
+ const ms=(Array.isArray(i.media)?i.media:[]).filter(m=>m&&safe(m.url)),n=el('div');
  if(shared)n.append(el('span','badge','Shared Piece'));
- const v=el('div','view'),th=el('div','thumbs');let cur=0;
- const show=k=>{cur=k;const m=ms[k];v.replaceChildren(...(m?[media(m)]:[]));if(m&&m.type==='video'){v.firstChild.controls=true;v.firstChild.muted=false}
-  [...th.children].forEach((b,j)=>b.classList.toggle('on',j===k))};
- ms.forEach((m,k)=>{const b=el('button');b.append(m.type==='video'?el('span',null,'Video'):media(m));b.onclick=()=>show(k);th.append(b)});
- n.append(v);if(ms.length>1)n.append(th);show(0);
+ const v=el('div','view ld'),th=el('div','thumbs'),pill=el('span','chip vp'),pv=el('button','nav l','\u2039'),nx=el('button','nav r','\u203A');
+ pv.type=nx.type='button';pv.setAttribute('aria-label','Previous');nx.setAttribute('aria-label','Next');
+ let cur=0,tm=0,hov=false,sx=null;
+ const ar=(w,h)=>{if(w&&h)v.style.setProperty('--ar',(w/h).toFixed(4));v.classList.remove('ld')};
+ function show(k){clearTimeout(tm);if(!ms.length)return;cur=(k+ms.length)%ms.length;const m=ms[cur],e=media(m,'');v.classList.add('ld');
+  if(m.type==='video'){e.controls=true;e.autoplay=true;e.muted=true;e.loop=!(hov&&ms.length>1);e.addEventListener('loadedmetadata',()=>ar(e.videoWidth,e.videoHeight));e.addEventListener('ended',()=>{if(hov&&ms.length>1)show(cur+1)})}
+  else{e.alt=i.name;e.loading='eager';e.decoding='async';e.addEventListener('load',()=>ar(e.naturalWidth,e.naturalHeight));if(e.complete&&e.naturalWidth)ar(e.naturalWidth,e.naturalHeight)}
+  v.replaceChildren(e,pill,...(ms.length>1?[pv,nx]:[]));
+  pill.textContent=(ms.length>1?(cur+1)+' / '+ms.length:'')+(m.type==='video'?(ms.length>1?' \u00B7 ':'')+'Video':'');pill.hidden=!pill.textContent;
+  [...th.children].forEach((b,j)=>b.classList.toggle('on',j===cur));
+  if(hov&&ms.length>1&&m.type!=='video')tm=setTimeout(()=>show(cur+1),2600)}
+ v.addEventListener('pointerenter',e=>{if(e.pointerType==='touch'||ms.length<2)return;hov=true;const vid=v.querySelector('video');if(vid)vid.loop=false;else{clearTimeout(tm);tm=setTimeout(()=>show(cur+1),1800)}});
+ v.addEventListener('pointerleave',()=>{hov=false;clearTimeout(tm);const vid=v.querySelector('video');if(vid)vid.loop=true});
+ v.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.nav'))return;if(v.querySelector('video')&&e.clientY>v.getBoundingClientRect().bottom-64)return;sx=e.clientX});
+ v.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(ms.length>1&&Math.abs(dx)>45)show(cur+(dx<0?1:-1))});
+ v.addEventListener('pointercancel',()=>{sx=null});
+ pv.onclick=e=>{e.stopPropagation();show(cur-1)};nx.onclick=e=>{e.stopPropagation();show(cur+1)};qnav=d=>show(cur+d);
+ ms.forEach((m,k)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','Show '+(m.type==='video'?'video':'photo')+' '+(k+1));const t=media(m,'');if(m.type==='video'){t.src=t.src+'#t=0.1';b.classList.add('vt')}b.append(t);b.onclick=()=>show(k);th.append(b)});
+ n.append(v);if(ms.length>1)n.append(th);
+ if(ms.length)show(0);else{v.classList.remove('ld');v.append(el('span','nomedia','Photo coming soon'))}
  n.append(el('h3',null,i.name),el('p',null,i.description||''),el('p',null,'Sizes: '+(i.sizes||'Free Size')),el('h3',null,money(i.price)));
  const r=el('div','row'),add=el('button','pill ink',i.in_stock?'Add to Bag':'Sold Out');add.disabled=!i.in_stock;
  add.onclick=()=>{bag[i.id]=(bag[i.id]||0)+1;saveBag();dock();close()};
@@ -87,8 +112,9 @@ function quick(id,shared){const i=get(id);if(!i)return;const ms=i.media||[],n=el
  const mk=(t,f)=>{const b=el('button','pill',t);b.onclick=f;tray.append(b)};
  mk('WhatsApp',()=>window.open(wa('Have a look at this dress from Studio55: '+i.name+' '+url),'_blank','noopener'));
  mk('Copy Link',async function(){try{await navigator.clipboard.writeText(url);this.textContent='Copied'}catch{}});
- if(navigator.share)mk('Share…',()=>navigator.share({title:i.name,url}).catch(()=>{}));
+ if(navigator.share)mk('Share\u2026',()=>navigator.share({title:i.name,url}).catch(()=>{}));
  sh.onclick=()=>{tray.hidden=!tray.hidden};n.append(tray);open(n)}
+D.addEventListener('keydown',e=>{if(qnav&&!$('#sheet').hidden&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))qnav(e.key==='ArrowRight'?1:-1)});
 function dock(){const ids=Object.keys(bag).filter(id=>get(id)),c=ids.reduce((a,id)=>a+bag[id],0),d=$('#dock');
  d.hidden=!c;$('#dcount').textContent=c+(c>1?' items':' item')+' in bag';$('#dtotal').textContent=money(ids.reduce((a,id)=>a+bag[id]*get(id).price,0))}
 function checkout(){
