@@ -1,0 +1,43 @@
+/* LAB: the "Teach the computer" drawing pad
+   Rules are in cascade order. Later rules (including @media blocks) win over earlier ones. */
+
+.lab {
+  display:grid;
+  grid-template-columns:minmax(0,320px) 1fr;
+  gap:28px;
+  align-items:start;
+}
+
+@media(max-width:700px) {
+  .lab {
+    grid-template-columns:1fr;
+  }
+}
+
+canvas {
+  width:100%;
+  max-width:320px;
+  aspect-ratio:1;
+  background:#fff;
+  border:2px solid var(--ink);
+  border-radius:6px;
+  box-shadow:8px 8px 0 var(--grid);
+  touch-action:none;
+  cursor:crosshair;
+}
+
+@media(max-width:700px) {
+  canvas {
+    display:block;
+    margin:auto;
+  }
+  .lab .btn, .lab button {
+    flex:1;
+    min-height:48px;
+    text-align:center;
+  }
+  canvas {
+    max-width:250px;
+    margin:0;
+  }
+}

@@ -1,0 +1,10 @@
+THE TAIL SPACE: PRODUCTION BUILD
+Upload everything in this folder to your host (GitHub Pages, Netlify, Cloudflare Pages, Vercel or Apache).
+1) Follow SEO-CHECKLIST.txt (set your domain with set-domain.py).
+ - _headers : security headers for Netlify and Cloudflare Pages
+ - vercel.json : the same for Vercel
+ - .htaccess : the same, plus HTTPS and clean URLs, for Apache/cPanel
+ GitHub Pages ignores those three files; you can leave or delete them.
+To open the Cat Spa: python set-domain.py yourdomain.com --spa-open  (or edit config.js: spaOpen:true).
+Keep your readable source files private. Do not upload them to the website.
+set-domain.py and the text files can be removed from the live site after you run them.

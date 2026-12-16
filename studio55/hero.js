@@ -2,14 +2,10 @@
 H.classList.add('js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seen=false;try{seen=sessionStorage.getItem('s55pre')==='1'}catch{}
-const printGrid=()=>{const g=D.getElementById('pgrid');if(!g)return;const NS='http://www.w3.org/2000/svg',w=innerWidth,h=innerHeight,sz=Math.max(84,Math.min(120,Math.round(w/(w<600?4:11)))),c=Math.ceil(w/sz),r=Math.ceil(h/sz),cx=(c-1)/2,cy=(r-1)/2,rnd=(a,b)=>a+Math.random()*(b-a);
- g.style.setProperty('--c',c);g.style.setProperty('--r',r);
- for(let y=0;y<r;y++)for(let x=0;x<c;x++){const cell=D.createElement('div');cell.className='pg';cell.style.setProperty('--d',(Math.hypot(x-cx,y-cy)*.09).toFixed(2)+'s');
-  const svg=D.createElementNS(NS,'svg'),u=D.createElementNS(NS,'use');svg.setAttribute('viewBox','0 0 100 100');svg.style.setProperty('--rot',rnd(-5,5).toFixed(1)+'deg');svg.style.setProperty('--o',rnd(.72,.95).toFixed(2));u.setAttribute('href',(x+y)%2?'#fl':'#bt');svg.append(u);cell.append(svg);g.append(cell)}};
 const ready=()=>B.classList.add('ready');
 if(seen||reduce){p.remove();ready()}else{
- B.classList.add('lock');printGrid();
- setTimeout(()=>{p.classList.add('done');setTimeout(()=>{B.classList.remove('lock');ready()},500);setTimeout(()=>p.remove(),1600);try{sessionStorage.setItem('s55pre','1')}catch{}},3700)}
+ B.classList.add('lock');if(window.loom)window.loom();
+ setTimeout(()=>{p.classList.add('done');setTimeout(()=>{B.classList.remove('lock');ready()},500);setTimeout(()=>p.remove(),1600);try{sessionStorage.setItem('s55pre','1')}catch{}},3300)}
 let raf=0;
 if(h&&!reduce&&matchMedia('(hover:hover)').matches)h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
  if(!raf)raf=requestAnimationFrame(()=>{h.style.setProperty('--mx',x.toFixed(3));h.style.setProperty('--my',y.toFixed(3));raf=0})});

@@ -1,0 +1,152 @@
+/* PRELOADER: the opening "AI did the homework" animation
+   Rules are in cascade order. Later rules (including @media blocks) win over earlier ones. */
+
+#pre {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:safe center;
+  gap:clamp(14px,3vh,28px);
+  padding:24px 20px;
+  overflow:auto;
+  text-align:center;
+  background:#14352d;
+  color:#f6faf4;
+  cursor:pointer;
+  font-family:-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;
+  animation:lift .7s 7s cubic-bezier(.7,0,.3,1) forwards;
+}
+#pre p {
+  margin:0;
+}
+#pre .lead {
+  font-size:clamp(1.6rem,6.5vw,2.8rem);
+  font-weight:800;
+  line-height:1.15;
+  animation:rise .5s both;
+}
+#pre .page {
+  position:relative;
+  width:min(520px,100%);
+  text-align:left;
+  color:#17245c;
+  background:#fff linear-gradient(transparent 35px,#cfdcf5 36px) 0 0/100% 36px;
+  border-left:6px solid #f08a8a;
+  border-radius:4px 16px 16px 4px;
+  padding:18px 20px 62px;
+  box-shadow:0 20px 45px #0007;
+  transform:rotate(-1.5deg);
+  animation:rise .6s .2s both;
+}
+#pre small {
+  font:700 .8rem system-ui,sans-serif;
+  color:#667;
+}
+#pre .ans {
+  font:400 clamp(1.3rem,5.4vw,1.8rem)/1.8 Kalam,cursive;
+  clip-path:inset(0 0 100% 0);
+  animation:write 1.3s .7s linear forwards;
+}
+#pre .bad {
+  position:relative;
+  display:inline-block;
+}
+#pre .bad svg {
+  position:absolute;
+  left:-10%;
+  top:4%;
+  width:120%;
+  height:96%;
+  fill:none;
+  stroke:#d32f2f;
+  stroke-width:3;
+  stroke-linecap:round;
+  overflow:visible;
+}
+#pre path {
+  vector-effect:non-scaling-stroke;
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  animation:draw .6s 2.9s ease forwards;
+}
+#pre .fix {
+  font:700 clamp(1rem,4.2vw,1.2rem)/1.5 Kalam,cursive;
+  color:#c62828;
+  margin-top:10px;
+  transform:rotate(-1deg);
+  opacity:0;
+  animation:rise .5s 3.6s forwards;
+}
+#pre .stamp {
+  position:absolute;
+  right:14px;
+  bottom:12px;
+  color:#c62828;
+  border:3px double;
+  border-radius:8px;
+  padding:0 12px;
+  font:700 1.2rem Kalam,cursive;
+  opacity:0;
+  animation:stampin .4s 4.3s cubic-bezier(.2,1.5,.4,1) forwards;
+}
+#pre .moral {
+  font-size:clamp(1.05rem,4.3vw,1.3rem);
+  line-height:1.5;
+  opacity:0;
+  animation:rise .5s 4.7s forwards;
+}
+#pre .moral strong {
+  color:#ffe978;
+}
+#pre button {
+  background:none;
+  border-color:#ffffff88;
+  color:#fff;
+  border-radius:40px;
+  padding:10px 24px;
+  flex:none;
+}
+#pre .time {
+  position:fixed;
+  left:0;
+  bottom:env(safe-area-inset-bottom,0px);
+  width:100%;
+  height:5px;
+  background:#e85d04;
+  transform-origin:left;
+  animation:grow 7s linear both;
+}
+
+@keyframes rise {
+  from{opacity:0;translate:0 18px}
+  to{opacity:1;translate:0 0}
+}
+
+@keyframes write {
+  to{clip-path:inset(-20% -10% -20% -10%)}
+}
+
+@keyframes stampin {
+  from{opacity:0;scale:2.4;rotate:-24deg}
+  to{opacity:1;scale:1;rotate:-9deg}
+}
+
+@keyframes grow {
+  from{transform:scaleX(0)}
+}
+
+@keyframes lift {
+  to{transform:translateY(-101%);visibility:hidden}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #pre {
+    display:none;
+  }
+  #pre {
+    display:none;
+  }
+}

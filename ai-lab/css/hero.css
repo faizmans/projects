@@ -1,0 +1,160 @@
+/* HERO: headline and the lens that shows what AI does inside a phone
+   Rules are in cascade order. Later rules (including @media blocks) win over earlier ones. */
+
+.hero {
+  padding-top:56px;
+}
+.hero p {
+  max-width:34em;
+  margin:20px 0;
+  color:var(--soft);
+  font-size:1.15rem;
+}
+
+@media(max-width:700px) {
+  .hero {
+    padding-top:32px;
+  }
+  .hero .btn {
+    flex:1 1 100%;
+    text-align:center;
+    padding:14px;
+  }
+}
+
+@media(min-width:960px) {
+  .hero {
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:48px;
+    align-items:center;
+    min-height:calc(100vh - 90px);
+  }
+  .hero h1 {
+    font-size:clamp(3rem,4.6vw,4.3rem);
+  }
+}
+
+.hero h1 {
+  max-width:13em;
+  font-size:clamp(2.3rem,6vw,4.6rem);
+}
+.hero>p {
+  margin:14px 0 22px;
+}
+#stage {
+  --x:20%;
+  --y:50%;
+  --r:125px;
+  display:grid;
+  position:relative;
+  overflow:hidden;
+  border:3px solid var(--ink);
+  border-radius:22px;
+  touch-action:pan-y;
+  cursor:crosshair;
+  margin-bottom:22px;
+  user-select:none;
+}
+.layer {
+  grid-area:1/1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  min-width:0;
+}
+.layer>div {
+  padding:30px 20px;
+  min-height:270px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  text-align:center;
+  border-right:1px dashed currentColor;
+}
+.see {
+  background:var(--card);
+}
+.in {
+  background:#101a45;
+  color:#ffe978;
+  font:700 1.2rem/1.45 Kalam,cursive;
+  clip-path:circle(var(--r) at var(--x) var(--y));
+}
+#ring {
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  width:calc(var(--r)*2);
+  height:calc(var(--r)*2);
+  translate:-50% -50%;
+  border:7px solid var(--mark);
+  border-radius:50%;
+  pointer-events:none;
+  box-shadow:0 10px 30px #0005;
+}
+#stage.open .in {
+  clip-path:none;
+}
+#stage.open #ring {
+  display:none;
+}
+
+@media(max-width:700px) {
+  #stage {
+    --r:100px;
+  }
+  .layer {
+    grid-template-columns:1fr;
+  }
+  .layer>div {
+    min-height:190px;
+    padding:20px;
+    border-right:0;
+    border-bottom:1px dashed currentColor;
+  }
+  #stage {
+    --r:108px;
+  }
+  .layer>div {
+    min-height:170px;
+  }
+  .layer.in>div {
+    padding:12px calc(50% - 84px);
+    font-size:1.1rem;
+  }
+}
+
+@media(min-width:701px) {
+  .layer.in>div {
+    padding-left:max(16px,calc(50% - 92px));
+    padding-right:max(16px,calc(50% - 92px));
+  }
+}
+
+.hero {
+  display:block;
+  min-height:0;
+}
+
+@media(min-width:900px) {
+  .layer.in>div {
+    font-size:1.25rem;
+  }
+}
+
+@media(max-width:700px) {
+  .layer>div {
+    min-height:128px;
+    padding:14px;
+    gap:8px;
+  }
+  .layer .ic {
+    width:44px;
+    height:44px;
+  }
+  #stage {
+    --r:96px;
+  }
+}

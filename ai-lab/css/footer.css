@@ -1,0 +1,38 @@
+/* FOOTER
+   Rules are in cascade order. Later rules (including @media blocks) win over earlier ones. */
+
+footer {
+  margin-top:40px;
+  padding:56px 24px 110px;
+  text-align:center;
+  background:var(--ink);
+  color:var(--paper);
+  clip-path:polygon(0 18px,6% 4px,13% 20px,21% 2px,30% 16px,39% 5px,48% 21px,57% 3px,66% 17px,75% 4px,84% 19px,92% 2px,100% 15px,100% 100%,0 100%);
+}
+footer a {
+  color:inherit;
+  font-weight:700;
+}
+footer p {
+  margin-top:10px;
+}
+.label {
+  background:var(--card);
+  color:var(--ink);
+  max-width:300px;
+  margin:0 auto 32px;
+  padding:14px;
+  border-radius:18px;
+  outline:2px solid var(--card);
+  outline-offset:5px;
+  transform:rotate(-2deg);
+}
+.label .owner {
+  font:700 1.6rem Kalam,cursive;
+  border-bottom:2px dashed;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+footer, footer h2, footer .label .owner {
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif;
+}

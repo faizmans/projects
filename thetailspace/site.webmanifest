@@ -1,0 +1,29 @@
+{
+ "name": "The Tail Space",
+ "short_name": "Tail Space",
+ "description": "Pet-friendly caf\u00e9 in Navrangpura, Ahmedabad",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#f8f7e8",
+ "theme_color": "#650b10",
+ "lang": "en-IN",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

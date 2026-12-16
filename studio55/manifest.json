@@ -1,1 +1,30 @@
-{"name":"Studio55 by Saniya","short_name":"Studio55","start_url":"/index.html","display":"standalone","background_color":"#f6f2ec","theme_color":"#f6f2ec","icons":[{"src":"favicon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+ "name": "Studio55 by Saniya Khan",
+ "short_name": "Studio55",
+ "id": "./index.html",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f6f2ec",
+ "theme_color": "#f6f2ec",
+ "icons": [
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

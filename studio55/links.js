@@ -1,6 +1,6 @@
 (()=>{const C=window.S55,D=document,$=s=>D.querySelector(s);
 const digits=String(C.whatsapp||'').replace(/\D/g,''),handle=String(C.instagram||'').replace(/[^A-Za-z0-9._]/g,'');
-$('#l3').href='https://wa.me/'+digits+'?text='+encodeURIComponent('Hi Saniya, I found you through Studio55 and would like to ask about an outfit.');
+$('#l3').href='https://wa.me/'+digits+'?text='+encodeURIComponent('Hi Studio55, I found you through your links page and would like to ask about a dress.');
 $('#l4').href='https://instagram.com/'+handle;$('#l4s').textContent='@'+handle;
 if(C.agencyCredit===false)D.querySelectorAll('.cr').forEach(e=>e.remove());
 const safe=u=>{try{return new URL(u).protocol==='https:'?u:''}catch{return''}};

@@ -3,11 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Weekend AI classes for school students in Classes 5 to 12. Hands-on, safe and beginner friendly. Book a parent consultation on WhatsApp.">
+<meta name="theme-color" content="#17245c">
+<link rel="icon" href="assets/logo.png">
 <title>Zyrac AI Lab: AI classes for Classes 5 to 12</title>
 <meta name="claude:search" content="A notebook-style website for Zyrac AI Lab, a beginner AI coaching class for school students. Visitors teach the page to tell circles from triangles, compare two batches and ask for admission on WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;600;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/preloader.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/awareness.css">
+<link rel="stylesheet" href="css/lab.css">
+<link rel="stylesheet" href="css/course.css">
+<link rel="stylesheet" href="css/teacher.css">
+<link rel="stylesheet" href="css/booking.css">
+<link rel="stylesheet" href="css/faq.css">
+<link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
 <div id="pre">
@@ -24,7 +36,7 @@
 </div>
 <header>
   <span id="bar"></span>
-  <b class="logo"><a href="#top" aria-label="Zyrac, go to top"><img src="logo.png" alt="" width="32" height="32">Zyrac</a></b>
+  <b class="logo"><a href="#top" aria-label="Zyrac, go to top"><img src="assets/logo.png" alt="" width="32" height="32">Zyrac</a></b>
   <nav class="brain" id="brain" aria-label="Sections">
     <button id="go"><small id="tag">My guess for you</small><span id="navguess"></span></button>
     <button id="other" aria-expanded="false" aria-controls="menu">Not that?</button>
@@ -36,6 +48,7 @@
   </div>
 </header>
 <main>
+<!-- SECTION: (see heading) -->
 <section class="hero" id="top">
   <h1>They tap it all day.<br>Do they get it?</h1>
   <p>Drag the circle. See what the phone is really up to.</p>
@@ -43,18 +56,21 @@
   <div class="row"><button id="all" aria-pressed="false">Show everything inside</button><a class="btn primary" href="#join">Ask about admission</a></div>
 </section>
 
+<!-- SECTION: (see heading) -->
 <section id="why">
   <h2>Why should your child understand AI now?</h2>
   <p class="why">AI already picks the videos your child sees, answers their questions and can create pictures and voices that look real. A child who only uses it may believe whatever it says. A child who understands it can question it, check it and use it to learn better. Those habits are easier to build early.</p>
   <p class="note">Schools are moving too. CBSE has launched an AI and computational thinking curriculum for Classes 3 to 8 from 2026–27. Is your child ready to talk about it with confidence? <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247963" target="_blank" rel="noopener">Read the government announcement</a></p>
 </section>
 
+<!-- SECTION: (see heading) -->
 <section>
   <h2>What changes for your child?</h2>
   <p>Tap each card to see the habit this course works on.</p>
   <div class="flips" id="flips"></div>
 </section>
 
+<!-- SECTION: (see heading) -->
 <section>
   <h2>Can you spot the AI?</h2>
   <p>Parents and children, guess together. Tap each thing to check.</p>
@@ -62,6 +78,7 @@
   <p class="hand" id="score" aria-live="polite">0 of 6 checked. Who will get more right at home?</p>
 </section>
 
+<!-- SECTION: (see heading) -->
 <section id="try">
   <h2>Teach the computer yourself</h2>
   <p>Draw a circle and save it. Draw a triangle and save it. Do each at least twice, then draw a new one and press Guess.</p>
@@ -76,12 +93,15 @@
   </div>
 </section>
 
+<!-- SECTION: (see heading) -->
 <section id="course">
   <h2>Eight weeks, one notebook page at a time</h2>
   <p class="facts" id="facts"></p>
+  <p class="hint">Tap a week to see its two class topics.</p>
   <div style="position:relative"><div id="line"></div><ol class="weeks" id="weeks"></ol></div>
 </section>
 
+<!-- SECTION: (see heading) -->
 <section>
   <h2>What happens in one class?</h2>
   <p>It plays by itself. Tap any step to look closer.</p>
@@ -94,11 +114,24 @@
   </div>
 </section>
 
+<!-- SECTION: (see heading) -->
 <section>
   <h2>What your child will make</h2>
   <div class="projects" id="projects"></div>
+  <div class="cta"><p><b>Small batches on purpose.</b> 10 to 15 students in Classes 5–8 and 10 to 20 in Classes 9–12, so every child gets attention.</p><a class="btn primary" href="#join">Book a parent consultation</a></div>
 </section>
 
+<!-- SECTION: (see heading) -->
+<section id="teacher">
+  <h2>Meet your child’s teacher</h2>
+  <p>Open the drawers on Professor Faiz’s desk.</p>
+  <div class="desk">
+    <div class="top"><div class="plate"><small>Your child’s teacher</small><strong id="tname"></strong></div></div>
+    <div id="drawers"></div>
+  </div>
+</section>
+
+<!-- SECTION: (see heading) -->
 <section>
   <h2>Questions parents ask</h2>
   <details><summary>Does my child need to know coding?</summary><p>No. Both batches are for complete beginners.</p></details>
@@ -107,6 +140,7 @@
   <details><summary>How will I see progress?</summary><p>Parents are invited to the final class, where students present what they made. Every student receives a certificate.</p></details>
 </section>
 
+<!-- SECTION: (see heading) -->
 <section id="join">
   <h2>Book a talk or ask for a seat</h2>
   <p><b>Weekend batches: Saturday and Sunday, morning and evening.</b> Fill this slip and press send in WhatsApp. It is confirmed only when we reply.</p>
@@ -137,6 +171,16 @@
 </footer>
 <nav class="dock" aria-label="Contact"><a class="wa" id="float" aria-label="WhatsApp us" target="_blank" rel="noopener">WhatsApp</a></nav>
 
-<script src="script.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/preloader.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/course.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/teacher.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

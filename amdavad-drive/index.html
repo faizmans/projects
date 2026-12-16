@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Amdavad Drive</title>
+<meta name="claude:search" content="An open world 3D driving game set in a stylised Ahmedabad. Drive a rickshaw, car or bike, walk around, take fares, dodge cows and escape police chases. Sandbox city game.">
+<link rel="stylesheet" href="bootstrap.min.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f6a96b;font-family:system-ui,sans-serif}
+canvas{display:block}
+#hud{position:fixed;top:env(safe-area-inset-top);left:0;right:0;padding:10px;color:#fff;font-weight:700;text-shadow:0 2px 4px #000;pointer-events:none}
+#map{position:fixed;right:10px;top:calc(70px + env(safe-area-inset-top));width:130px;height:130px;border-radius:50%;border:3px solid #fff;background:#333}
+.pad{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px}
+.pad button{width:62px;height:62px;border-radius:50%;border:0;background:#0008;color:#fff;font-weight:700;touch-action:none;user-select:none}
+#start{position:fixed;inset:0;margin:auto;width:min(92vw,430px);height:fit-content;max-height:92%;overflow:auto}
+#stick{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));width:130px;height:64px;border-radius:40px;background:#0007;display:grid;place-items:center;touch-action:none}
+#stick div{width:52px;height:52px;border-radius:50%;background:#fff;pointer-events:none}
+.pad{right:10px;flex-wrap:wrap;justify-content:flex-end;width:214px}
+body{-webkit-user-select:none;user-select:none}
+@media(max-width:600px){#map{width:96px;height:96px}#hud{font-size:13px;padding-right:112px}.pad{width:174px;gap:6px}.pad button{width:54px;height:54px;font-size:12px}#stick{width:120px;left:10px}}
+body{touch-action:none;-webkit-touch-callout:none;height:100dvh}
+#start{touch-action:pan-y;max-height:92dvh;z-index:3}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);width:204px;right:calc(8px + env(safe-area-inset-right))}
+.pad button{width:100%;height:auto;aspect-ratio:1;font-size:12px}
+#stick{left:calc(12px + env(safe-area-inset-left))}
+#hud{padding-right:150px}
+@media(max-width:600px){.pad{width:178px}#hud{padding-right:112px}}
+@media(max-height:500px){#map{width:86px;height:86px;top:8px}#hud{font-size:12px;padding:6px 110px 0 calc(8px + env(safe-area-inset-left))}.pad{width:165px;gap:5px;bottom:8px}#stick{bottom:10px}#start h1{font-size:1.5rem}#start{padding:10px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><div id="top"></div><div id="job"></div><div id="ex"></div><div id="note" class="text-warning"></div></div>
+<canvas id="map" width="260" height="260"></canvas>
+<div id="stick"><div></div></div>
+<div class="pad"><button data-k="h">Horn</button><button data-k=" ">Jump/Drift</button><button data-k="n">Run/N₂O</button><button data-k="e">In/Out</button><button data-k="s">Brake</button><button data-k="w">Go</button></div>
+<div id="start" class="card card-body"><h1 class="fw-bold">Amdavad Drive</h1><p class="fw-bold" style="color:#ff6a00">A Zyrac game. Your Best Digital Self.</p>
+<p>Five missions across Amdavad: fares, jalebi delivery, a thief chase, Uttarayan kites and a police escape.</p>
+<p class="small">Phone: slide the stick to steer. Keyboard: WASD or arrows, N to run or use nitro, space to jump or drift, H horn, E to get in or out of any vehicle. The gold pillar is your next stop.</p>
+<p class="small">Collect 10 orange Zyrac coins to unlock a rideable dinosaur. Wild ones bite.</p>
+<p class="small">Obey the signals, watch your petrol and refill at the orange roofs.</p>
+<button id="full" class="btn btn-outline-light mb-2">Full screen</button>
+<button id="go" class="btn btn-warning btn-lg">Start playing</button><p class="small text-center mt-2 mb-0">Built by Zyrac, Instagram: zyrac__</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body></html>

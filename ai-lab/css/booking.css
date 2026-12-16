@@ -1,0 +1,50 @@
+/* BOOKING: consultation and seat slip
+   Rules are in cascade order. Later rules (including @media blocks) win over earlier ones. */
+
+.slip {
+  background:var(--card);
+  border:2px dashed var(--ink);
+  padding:24px;
+  max-width:520px;
+}
+
+@media(max-width:700px) {
+  #send {
+    flex:1;
+    min-height:48px;
+    text-align:center;
+  }
+  #send {
+    display:block;
+  }
+  .slip {
+    padding:18px;
+  }
+}
+
+.kind {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:20px;
+}
+.kind button[aria-pressed="true"] {
+  background:var(--ink);
+  color:var(--paper);
+}
+#datebox[hidden] {
+  display:none;
+}
+.batchline {
+  margin:-6px 0 14px;
+  color:var(--soft);
+  font-size:.95rem;
+}
+#err {
+  color:var(--mark);
+  font-weight:700;
+  margin-bottom:12px;
+}
+#send {
+  text-align:center;
+}

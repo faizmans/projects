@@ -2,7 +2,7 @@
 const el=(t,c,x)=>{const e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const safe=u=>{try{const l=new URL(u);return l.protocol==='https:'||l.protocol==='blob:'?l.href:''}catch{return''}};
 const money=n=>C.currency+Number(n).toLocaleString('en-IN');
-const B=C.supabaseUrl,K=C.supabaseKey,PUB=B+'/storage/v1/object/public/product-images/',MAX=6,CATS=['Pakistani Premium','Festive','Suits','Co-ords','Kurtis','Gowns','Unstitched'];
+const B=C.supabaseUrl,K=C.supabaseKey,PUB=B+'/storage/v1/object/public/product-images/',MAX=6,CATS=['Pakistani Premium','Festive','Suits','Co-ords','Kurtis','Gowns','Stitched','Semi-Stitched'];
 let S=null,items=[],filter='all',q='',edit=null,queue=[],removed=[],busy=false,tt;
 try{S=JSON.parse(localStorage.getItem('s55sess')||'null')}catch{}
 const store=s=>{S=s;try{s?localStorage.setItem('s55sess',JSON.stringify(s)):localStorage.removeItem('s55sess')}catch{}};
@@ -40,7 +40,7 @@ function render(){
 function row(i){const r=el('div','row'+(i.in_stock?'':' sold')),th=el('div','rth'),m=(i.media||[])[0];if(m&&safe(m.url))th.append(mediaEl(m));
  const inf=el('button','rinfo');inf.append(el('b',null,i.name),el('span',null,money(i.price)+(i.category?' · '+i.category:'')));inf.onclick=()=>openEdit(i);
  const t=el('button','tog'+(i.in_stock?' on':''),i.in_stock?'In Stock':'Sold Out');t.onclick=()=>toggle(i);
- const d=el('button','del','Delete');d.onclick=()=>confirmDel(i);r.append(th,inf,t,d);return r}
+ const d=el('button','del','Delete');d.onclick=()=>confirmDel(i);const ed=el('button','ed','Edit');ed.onclick=()=>openEdit(i);const body=el('div','rbody'),acts=el('div','racts');acts.append(t,ed,d);body.append(inf,acts);r.append(th,body);return r}
 async function toggle(i){const v=!i.in_stock;i.in_stock=v;render();
  try{await rest('?id=eq.'+encodeURIComponent(i.id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({in_stock:v})})}catch{i.in_stock=!v;render();toast('Could not update stock')}}
 $('#sq').oninput=e=>{q=e.target.value.toLowerCase().trim();render()};

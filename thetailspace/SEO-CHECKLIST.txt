@@ -1,0 +1,16 @@
+THE TAIL SPACE: SEO CHECKLIST (after you buy the domain)
+
+1. Set the domain everywhere (one command, run inside this folder):
+     python set-domain.py yourdomain.com --phone "+91 ..." --email you@yourdomain.com --open 09:00 --close 23:00 --instagram https://www.instagram.com/yourhandle/
+   It updates canonical links, social share links, structured data, sitemap, robots.txt and creates the CNAME file.
+   Use the real phone, email and opening hours. Wrong details hurt local search.
+2. Upload everything to your host and turn on HTTPS.
+3. Google Search Console: add the site, verify it (or run the script again with --gsc YOURTOKEN), then submit  yourdomain.com/sitemap.xml
+4. Bing Webmaster Tools: add the site and submit the same sitemap (or use --bing YOURTOKEN).
+5. Google Business Profile (most important for a cafe): create/claim it with the exact address
+   32, Umashankar Joshi Marg, Vasant Vihar, Navrangpura, Ahmedabad, Gujarat 380006
+   the same phone number and hours, photos of the walls, menu and pets, and link your website. Ask happy guests for reviews.
+6. Keep the name, address and phone identical everywhere (website, Google profile, Instagram, Zomato, Justdial).
+7. Test after launch: search.google.com/test/rich-results (structured data), pagespeed.web.dev (speed), and share a link on WhatsApp to check the preview image.
+8. When the cat spa opens: python set-domain.py yourdomain.com --spa-open  (confirm the spa services text on the page first).
+9. Replace og-image.png with a photo-based 1200x630 image of the cafe if you like. Keep the same file name.

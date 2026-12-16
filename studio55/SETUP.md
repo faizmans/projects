@@ -1,4 +1,4 @@
-# Studio55 by Saniya: setup guide
+# Studio55 by Saniya Khan: setup guide
 
 ## What is in this folder
 | File | Purpose |
@@ -20,8 +20,8 @@
 2. Open `supabase.sql`, copy everything, paste it, click **Run**. You should see "Success".
 3. Check: **Table Editor** shows a `products` table, and **Storage** shows a public bucket `product-images`.
 
-## Step 3. Create Saniya's login (and close sign-ups)
-1. **Authentication** > **Users** > **Add user** > **Create new user**. Enter Saniya's email and a strong password. Tick **Auto Confirm User**.
+## Step 3. Create Saniya Khan's login (and close sign-ups)
+1. **Authentication** > **Users** > **Add user** > **Create new user**. Enter Saniya Khan's email and a strong password. Tick **Auto Confirm User**.
 2. **Authentication** > **Sign In / Providers** (older dashboards: Settings) and turn **Allow new users to sign up** OFF, so nobody else can ever create an account.
 
 ## Step 4. Fill in `config.js`
@@ -33,7 +33,7 @@ Never use the `service_role` key anywhere in this site. The anon key is meant to
 
 Also set in `config.js`:
 - `whatsapp`: country code plus number, digits only, e.g. `919876543210`
-- `upiId` and `upiName`: Saniya's UPI ID and the name shown in the payment app
+- `upiId` and `upiName`: Saniya Khan's UPI ID and the name shown in the payment app
 - `instagram`: handle without the @
 
 ## Step 5. Test on your computer
