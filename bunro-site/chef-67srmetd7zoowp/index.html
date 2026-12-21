@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>BUNRO · Chef panel</title><link rel="icon" href="../assets/logo-mark.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F8E9DA;--brown:#3A1D12;--or:#F39A1F;--red:#D9534F;--grn:#2E9E57}*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font:400 16px/1.45 Poppins,sans-serif;background:var(--cream);color:var(--brown);min-height:100svh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2{font:400 clamp(30px,7vw,44px)/1 Anton,sans-serif;text-transform:uppercase}input,select,button{font:inherit;color:inherit}
+.glass{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 10px 30px -18px rgba(58,29,18,.4),inset 0 1px 0 #fff}
+.b{min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--or);font-weight:600;cursor:pointer}.b.g{background:#fff}.b.d{background:var(--brown);color:var(--cream)}.b.r{background:var(--red);color:#fff}
+input,select{width:100%;min-height:48px;padding:0 14px;border:2px solid #eadccb;border-radius:14px;background:#fff;margin:6px 0 12px;outline:none}input:focus,select:focus{border-color:var(--or)}
+label{font:600 11px Poppins;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.pad{max-width:440px;margin:8vh auto;padding:26px}.pad img{display:block;width:150px;margin:0 auto 14px}.pad p{text-align:center;margin-bottom:18px;opacity:.7}.err{color:var(--red);font-weight:600;margin-top:10px;min-height:1.4em}
+#app{max-width:920px;margin:auto;padding:16px}.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}.top img{height:48px}.top h1{flex:1;font-size:30px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.stats div{padding:12px 16px}.stats b{font:400 34px/1 Anton;display:block}.stats small{opacity:.65}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar>*{flex:1 1 150px;margin:0}.bar input,.bar select{margin:0}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}.row.o{opacity:.72}.row .n{flex:1 1 170px;min-width:0;font-weight:600}.row small{display:block;font-weight:400;opacity:.6}
+.tg{width:104px;min-height:44px;border:0;border-radius:99px;font-weight:600;cursor:pointer;background:var(--grn);color:#fff}.tg.off{background:var(--red)}
+.ic{min-width:44px;min-height:44px;border:0;border-radius:12px;background:#f3e6d8;cursor:pointer;font-size:17px}.ic.on{background:#FFD97A}
+dialog{border:0;border-radius:24px;padding:22px;width:min(460px,94vw);color:var(--brown);background:var(--cream);max-height:92svh;overflow:auto}dialog::backdrop{background:rgba(58,29,18,.55)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.act{display:flex;gap:8px}.act>*{flex:1}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--brown);color:var(--cream);padding:12px 22px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;max-width:92%;text-align:center}#toast.s{opacity:1;transform:translateX(-50%)}
+</style></head><body>
+<form id="login" class="pad glass" novalidate><img src="../assets/logo.png" alt="BUNRO"><p>Chef login</p><label for="em">Email</label><input id="em" type="email" autocomplete="username" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><button class="b" style="width:100%">Sign in</button><p class="err" id="err"></p></form>
+<div id="deny" class="pad glass" hidden><img src="../assets/logo.png" alt="BUNRO"><p>This account is not authorised as chef.<br>Ask the owner to add you, then sign in again.</p><button class="b d" style="width:100%" id="dout">Sign out</button></div>
+<div id="app" hidden>
+<div class="top"><img src="../assets/logo-mark.png" alt="BUNRO"><h1>Chef panel</h1><button class="b g" id="out">Log out</button></div>
+<div class="stats"><div class="glass"><b id="s1">0</b><small>In stock</small></div><div class="glass"><b id="s2">0</b><small>Sold out</small></div></div>
+<div class="bar"><input id="q" type="search" placeholder="Search items" aria-label="Search"><select id="cf" aria-label="Category"></select></div>
+<div class="bar"><button class="b" id="add">+ Add item</button><button class="b g" id="addc">+ Category</button><button class="b d" id="open">Open shop: all in stock</button></div>
+<div id="list"></div></div>
+<dialog id="dlg"><form id="f" method="dialog"><h2 id="dt">Item</h2><label for="fc">Category</label><select id="fc"></select><label for="fn">Name</label><input id="fn" required maxlength="80">
+<div class="two"><div><label for="fp">Price ₹</label><input id="fp" type="number" min="0" inputmode="numeric"></div><div><label for="fs">Sort</label><input id="fs" type="number" inputmode="numeric"></div></div>
+<div class="two"><div><label for="fm">Medium ₹</label><input id="fm" type="number" min="0" inputmode="numeric"></div><div><label for="fl">Large ₹</label><input id="fl" type="number" min="0" inputmode="numeric"></div></div>
+<label for="fk">Pieces label</label><input id="fk" placeholder="6 / 12 pc"><p class="err" id="ferr"></p><div class="act"><button class="b" type="submit">Save</button><button class="b g" type="button" id="cx">Cancel</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="../config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const $=s=>document.querySelector(s),C=window.BUNRO_CFG||{};
+if(!C.url||!C.key){document.body.innerHTML='<p style="padding:30px">Add your Supabase URL and key to config.js first.</p>';throw new Error('no config')}
+const sb=supabase.createClient(C.url,C.key),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cats=[],items=[],eid=null,chan=null;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.className='s';clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',2200)};
+const nice=e=>/row-level security|permission/i.test(e.message||'')?'You are not allowed to do that.':(e.message||'Something went wrong');
+function show(w){$('#login').hidden=w!=='login';$('#deny').hidden=w!=='deny';$('#app').hidden=w!=='app'}
+async function gate(session){if(!session){show('login');return}const {data,error}=await sb.rpc('is_chef');if(error||data!==true){show('deny');return}show('app');await load();if(!chan)chan=sb.channel('adm').on('postgres_changes',{event:'*',schema:'public',table:'menu_items'},load).on('postgres_changes',{event:'*',schema:'public',table:'categories'},load).subscribe()}
+sb.auth.getSession().then(({data})=>gate(data.session));
+$('#login').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';const {data,error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error){$('#err').textContent='Wrong email or password.';return}$('#pw').value='';gate(data.session)};
+const out=async()=>{if(chan){sb.removeChannel(chan);chan=null}await sb.auth.signOut();show('login')};$('#out').onclick=out;$('#dout').onclick=out;
+async function load(){const [c,m]=await Promise.all([sb.from('categories').select('*').order('sort_order'),sb.from('menu_items').select('*').order('sort_order')]);if(c.error||m.error){toast(nice(c.error||m.error));return}cats=c.data;items=m.data;const o=cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');$('#fc').innerHTML=o;const cur=$('#cf').value;$('#cf').innerHTML='<option value="">All categories</option>'+o;$('#cf').value=cur;draw()}
+const pr=i=>i.price?'₹'+i.price:(i.price_medium?'₹'+i.price_medium+' / ':'')+(i.price_large?'₹'+i.price_large:'');
+function draw(){const q=$('#q').value.toLowerCase(),cf=$('#cf').value;$('#s1').textContent=items.filter(i=>i.in_stock).length;$('#s2').textContent=items.filter(i=>!i.in_stock).length;
+$('#list').innerHTML=items.filter(i=>i.name.toLowerCase().includes(q)&&(!cf||i.category_id==cf)).map(i=>`<div class="row glass ${i.in_stock?'':'o'}"><div class="n">${esc(i.name)}<small>${esc(cats.find(c=>c.id===i.category_id)?.name||'')} · ${pr(i)}</small></div><button class="tg ${i.in_stock?'':'off'}" data-a="stock" data-id="${i.id}">${i.in_stock?'In stock':'Sold out'}</button><button class="ic ${i.is_bestseller?'on':''}" data-a="best" data-id="${i.id}" aria-label="Bestseller">★</button><button class="ic" data-a="edit" data-id="${i.id}" aria-label="Edit">✎</button><button class="ic" data-a="del" data-id="${i.id}" aria-label="Delete">🗑</button></div>`).join('')||'<p style="text-align:center;opacity:.6;padding:30px">No items match.</p>'}
+$('#q').oninput=draw;$('#cf').onchange=draw;
+$('#list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=items.find(x=>x.id==b.dataset.id),a=b.dataset.a;if(!i)return;
+if(a==='stock'||a==='best'){const k=a==='stock'?'in_stock':'is_bestseller';i[k]=!i[k];draw();const {error}=await sb.from('menu_items').update({[k]:i[k]}).eq('id',i.id);if(error){toast(nice(error));load()}else toast(a==='stock'?(i.in_stock?i.name+': in stock':i.name+': sold out'):'Bestseller updated')}
+if(a==='edit')openF(i);if(a==='del'&&confirm('Delete '+i.name+'?')){const {error}=await sb.from('menu_items').delete().eq('id',i.id);error?toast(nice(error)):(items=items.filter(x=>x!==i),draw(),toast('Deleted'))}};
+function openF(i){eid=i?.id||null;$('#dt').textContent=i?'Edit item':'Add item';$('#ferr').textContent='';$('#fc').value=i?.category_id||$('#cf').value||cats[0]?.id;$('#fn').value=i?.name||'';$('#fp').value=i?.price??'';$('#fm').value=i?.price_medium??'';$('#fl').value=i?.price_large??'';$('#fk').value=i?.pc_label||'';$('#fs').value=i?.sort_order??items.length+1;$('#dlg').showModal()}
+$('#add').onclick=()=>openF();$('#cx').onclick=()=>$('#dlg').close();
+$('#f').onsubmit=async e=>{const n=v=>v===''?null:Math.round(+v),row={category_id:+$('#fc').value,name:$('#fn').value.trim(),price:n($('#fp').value),price_medium:n($('#fm').value),price_large:n($('#fl').value),pc_label:$('#fk').value.trim(),sort_order:n($('#fs').value)||0};
+if(!row.name||(row.price==null&&row.price_medium==null&&row.price_large==null)){e.preventDefault();$('#ferr').textContent='Add a name and at least one price.';return}
+const {error}=eid?await sb.from('menu_items').update(row).eq('id',eid):await sb.from('menu_items').insert(row);error?toast(nice(error)):(toast('Saved'),load())};
+$('#addc').onclick=async()=>{const n=(prompt('New category name')||'').trim();if(!n)return;const {error}=await sb.from('categories').insert({name:n,sort_order:cats.length});error?toast(nice(error)):(toast('Category added'),load())};
+$('#open').onclick=async()=>{if(!confirm('Mark every item as in stock?'))return;const {error}=await sb.from('menu_items').update({in_stock:true}).eq('in_stock',false);error?toast(nice(error)):(toast('Shop open: everything in stock'),load())};
+</script></body></html>
