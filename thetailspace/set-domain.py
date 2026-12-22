@@ -55,6 +55,8 @@ for f in files:
     wr(f,t)
 cfg=rd('config.js')
 if a.spa_open:cfg=cfg.replace('spaOpen:false','spaOpen:true')
+if a.phone:cfg=re.sub(r"whatsapp:'[^']*'","whatsapp:'%s'"%re.sub(r'\\D','',a.phone),cfg)
+if a.email:cfg=re.sub(r"contactEmail:'[^']*'","contactEmail:'%s'"%a.email,cfg)
 if a.open:cfg=re.sub(r"open:'[^']*'","open:'%s'"%a.open,cfg)
 if a.close:cfg=re.sub(r"close:'[^']*'","close:'%s'"%a.close,cfg)
 wr('config.js',cfg);wr('CNAME',dom+'\n')
