@@ -9,3 +9,14 @@ Menu site: `/`  (keep the chef address private; it is not linked anywhere)   · 
 5. Open yourdomain.com/chef-67srmetd7zoowp/ and sign in. Tap In stock / Sold out; the public menu updates live.
 
 Security: the anon key in config.js is public by design. The database rules (RLS) only let users listed in `public.chefs` change anything.
+
+
+Menu-only version: orders go to WhatsApp and are not saved; no loyalty card.
+
+## Open / Closed
+Chef panel, top card: stop or start ordering, or set opening hours and a weekly off.
+
+## Order ready reply (WhatsApp Business, on Noman's phone)
+Tools > Business tools > Quick replies > add. Shortcut: ready
+Message: Hi! 👋 Your BUNRO order is ready for pickup. 🍔 See you soon!
+In a chat, type / and pick "ready". Menu names can differ slightly by phone.
